@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -10,55 +9,50 @@
 <style>
 :root{--bg:#101010;--panel:#191919ed;--line:#303030;--text:#f5f5f5;--muted:#aaa;--red:#ff3b30;--lime:#c7ff3d}
 *{box-sizing:border-box}
-html{background:#101010}
-body{margin:0;background:#101010;color:var(--text);font-family:Arial,Helvetica,sans-serif;position:relative;min-height:300vh}
-
-/* FUNDO TEMÁTICO DO VASCO */
-.theme-background{
-position:absolute;top:0;left:0;width:100%;height:300vh;
-overflow:hidden;pointer-events:none;z-index:0;
-background:
-radial-gradient(ellipse at 8% 8%,#7b172b55,transparent 28%),
-radial-gradient(ellipse at 90% 28%,#163f7950,transparent 30%),
-radial-gradient(ellipse at 12% 57%,#176b4050,transparent 28%),
-radial-gradient(ellipse at 90% 85%,#8b4c1750,transparent 30%),
-linear-gradient(180deg,#17101a 0%,#101522 34%,#101c17 66%,#201319 100%);
-}
-.theme-zone{position:absolute;left:0;width:100%;height:100vh;display:flex;align-items:center;justify-content:space-between;padding:25px 3%;opacity:.32}
-.theme-zone span{font-size:clamp(42px,8vw,105px);filter:drop-shadow(0 0 18px #ffffff22);transform:rotate(-12deg)}
-.theme-zone .right{transform:rotate(12deg)}
-.theme-zone small{font-size:clamp(13px,2vw,22px);font-weight:1000;letter-spacing:4px;color:#fff;opacity:.7}
-.hero-zone{top:0;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
-.football-zone{top:100vh;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
-.comic-zone{top:200vh;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
-.theme-label{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,2vw,20px);font-weight:1000;letter-spacing:5px;color:#fff;opacity:.25;white-space:nowrap}
-.hero-zone .theme-label{top:12%}
-.football-zone .theme-label{top:12%}
-.comic-zone .theme-label{top:12%}
-.comic-zone span{color:#ffcf3f;text-shadow:3px 3px #e52b2b}
-
+html{background:#101010;scroll-behavior:smooth}
+body{margin:0;background:#101010;color:var(--text);font-family:Arial,Helvetica,sans-serif;position:relative;min-height:300vh;overflow-x:hidden}
+.theme-background{position:absolute;top:0;left:0;width:100%;height:300vh;min-height:2200px;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 7% 8%,#a51e3c66,transparent 25%),radial-gradient(ellipse at 94% 27%,#1756a466,transparent 27%),radial-gradient(ellipse at 8% 58%,#16834c55,transparent 25%),radial-gradient(ellipse at 93% 88%,#b36b1e55,transparent 27%),linear-gradient(180deg,#1b1019 0%,#101522 34%,#101c17 66%,#201319 100%)}
+.theme-zone{position:absolute;left:0;width:100%;height:100vh;min-height:720px;display:flex;align-items:center;justify-content:space-between;padding:25px 2.5%;opacity:.78}
+.theme-zone .side-art{width:clamp(76px,13vw,170px);height:clamp(145px,24vw,270px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px solid #ffffff35;border-radius:22px;background:linear-gradient(145deg,#ffffff18,#00000055);box-shadow:0 12px 40px #0008,inset 0 0 24px #ffffff12;transform:rotate(-5deg)}
+.theme-zone .right{transform:rotate(5deg)}
+.side-art .symbol{font-size:clamp(48px,8vw,92px);line-height:1;filter:drop-shadow(0 5px 8px #000)}
+.side-art .art-name{font-size:clamp(9px,1.5vw,13px);font-weight:1000;letter-spacing:1px;text-align:center;color:#fff;text-shadow:0 2px 5px #000}
+.theme-label{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,2vw,20px);font-weight:1000;letter-spacing:5px;color:#fff;opacity:.48;white-space:nowrap;text-shadow:0 3px 10px #000}
+.hero-zone{top:0;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
+.football-zone{top:100vh;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
+.comic-zone{top:200vh;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
+.hero-zone .theme-label,.football-zone .theme-label,.comic-zone .theme-label{top:10%}
+.comic-zone .symbol{color:#ffcf3f;text-shadow:4px 4px #e52b2b}
+.comic-burst{position:absolute;font-weight:1000;font-style:italic;font-size:clamp(25px,5vw,58px);color:#ffe15a;-webkit-text-stroke:1px #7c1d1d;text-shadow:4px 4px #d72e2e,7px 7px #000;transform:rotate(-12deg);opacity:.85}
+.burst-one{left:19%;top:35%}
+.burst-two{right:18%;top:72%;transform:rotate(12deg)}
+.hero-zone .comic-burst{color:#a8e5ff;-webkit-text-stroke:1px #143e78;text-shadow:4px 4px #174c9b,7px 7px #000}
+.football-zone .comic-burst{color:#c7ff3d;-webkit-text-stroke:1px #31551a;text-shadow:4px 4px #31551a,7px 7px #000}
+.theme-watermark{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-12deg);font-size:clamp(75px,17vw,190px);font-weight:1000;letter-spacing:-8px;color:#ffffff0b;white-space:nowrap}
 header,main,footer{position:relative;z-index:1}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101010ed;backdrop-filter:blur(12px);z-index:5}
 .nav{max-width:1050px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:1000;font-size:30px;letter-spacing:-2px}.logo span{color:var(--red)}
+.logo{font-weight:1000;font-size:30px;letter-spacing:-2px}
+.logo span{color:var(--red)}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--lime);color:#111}
 button.secondary{background:#292929;color:#fff;border:1px solid #3b3b3b}
 button.danger{background:var(--red);color:white}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1050px;margin:28px auto;padding:0 18px}
-.hero{border:1px solid #343434;border-radius:20px;padding:32px;background:radial-gradient(circle at 90% 10%,#3c1919 0,transparent 35%),linear-gradient(135deg,#202020f5,#111111f5);margin-bottom:24px;box-shadow:0 12px 40px #0005}
+.hero{border:1px solid #343434;border-radius:20px;padding:32px;background:radial-gradient(circle at 90% 10%,#3c1919 0,transparent 35%),linear-gradient(135deg,#202020f5,#111111f5);margin-bottom:24px;box-shadow:0 12px 40px #0008}
 .kicker{color:var(--lime);font-weight:900;letter-spacing:2px;font-size:12px}
 .hero h1{font-size:clamp(38px,8vw,72px);line-height:.92;letter-spacing:-4px;margin:15px 0}
 .hero h1 span{color:var(--red)}
 .hero p{color:#c9c9c9;max-width:520px;line-height:1.55}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
-.panel,.post,.side{background:#191919f2;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 30px #0003}
+.panel,.post,.side{background:#191919f5;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 30px #0006}
 h2{font-size:20px;margin:0 0 14px}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
 input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #414141;background:#101010;color:white;margin:7px 0 12px;font:inherit}
 textarea{min-height:85px;resize:vertical}
-.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
 .post-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
 .post-name{font-weight:900}
 .post-date{font-size:12px;color:var(--muted)}
@@ -78,29 +72,40 @@ footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:
 .hero h1{letter-spacing:-2px}
 .nav{align-items:flex-start}
 .logo{font-size:26px}
-.theme-zone{padding:15px 2%;opacity:.25}
-.theme-zone span{font-size:48px}
+.theme-zone{padding:15px 8px;opacity:.72}
+.theme-zone .side-art{width:72px;height:140px;border-radius:15px}
+.side-art .symbol{font-size:45px}
+.side-art .art-name{font-size:9px}
+.theme-label{letter-spacing:2px;top:7%!important}
+.burst-one{left:22%;top:42%}
+.burst-two{right:20%;top:78%}
 }
 </style>
 </head>
 <body>
 
-<!-- ELEMENTOS DECORATIVOS DO FUNDO -->
 <div class="theme-background" aria-hidden="true">
   <div class="theme-zone hero-zone">
-    <span>🛡️</span>
+    <div class="side-art"><span class="symbol">🛡️</span><span class="art-name">GUARDIÃO</span></div>
     <small class="theme-label">UNIVERSO DOS HERÓIS</small>
-    <span class="right">⚡</span>
+    <div class="side-art right"><span class="symbol">⚡</span><span class="art-name">TROVÃO</span></div>
+    <span class="comic-burst burst-one">POW!</span>
+    <span class="theme-watermark">HEROES</span>
   </div>
   <div class="theme-zone football-zone">
-    <span>⚽</span>
+    <div class="side-art"><span class="symbol">⚽</span><span class="art-name">FUTEBOL</span></div>
     <small class="theme-label">PAIXÃO PELO FUTEBOL</small>
-    <span class="right">🏆</span>
+    <div class="side-art right"><span class="symbol">🏆</span><span class="art-name">CAMPEÕES</span></div>
+    <span class="comic-burst burst-one">GOOOL!</span>
+    <span class="theme-watermark">FUTEBOL</span>
   </div>
   <div class="theme-zone comic-zone">
-    <span>💥</span>
+    <div class="side-art"><span class="symbol">💥</span><span class="art-name">EXPLOSÃO</span></div>
     <small class="theme-label">O MUNDO DOS QUADRINHOS</small>
-    <span class="right">⭐</span>
+    <div class="side-art right"><span class="symbol">⭐</span><span class="art-name">LENDAS</span></div>
+    <span class="comic-burst burst-one">BAM!</span>
+    <span class="comic-burst burst-two">ZAP!</span>
+    <span class="theme-watermark">COMICS</span>
   </div>
 </div>
 
