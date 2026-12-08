@@ -11,29 +11,34 @@
 *{box-sizing:border-box}
 html{background:#101010;scroll-behavior:smooth}
 body{margin:0;background:#101010;color:var(--text);font-family:Arial,Helvetica,sans-serif;position:relative;min-height:300vh;overflow-x:hidden}
-.theme-background{position:absolute;top:0;left:0;width:100%;height:300vh;min-height:2200px;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 7% 8%,#a51e3c66,transparent 25%),radial-gradient(ellipse at 94% 27%,#1756a466,transparent 27%),radial-gradient(ellipse at 8% 58%,#16834c55,transparent 25%),radial-gradient(ellipse at 93% 88%,#b36b1e55,transparent 27%),linear-gradient(180deg,#1b1019 0%,#101522 34%,#101c17 66%,#201319 100%)}
-.theme-zone{position:absolute;left:0;width:100%;height:100vh;min-height:720px;display:flex;align-items:center;justify-content:space-between;padding:25px 2.5%;opacity:.78}
-.theme-zone .side-art{width:clamp(76px,13vw,170px);height:clamp(145px,24vw,270px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px solid #ffffff35;border-radius:22px;background:linear-gradient(145deg,#ffffff18,#00000055);box-shadow:0 12px 40px #0008,inset 0 0 24px #ffffff12;transform:rotate(-5deg)}
-.theme-zone .right{transform:rotate(5deg)}
-.side-art .symbol{font-size:clamp(48px,8vw,92px);line-height:1;filter:drop-shadow(0 5px 8px #000)}
-.side-art .art-name{font-size:clamp(9px,1.5vw,13px);font-weight:1000;letter-spacing:1px;text-align:center;color:#fff;text-shadow:0 2px 5px #000}
-.theme-label{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,2vw,20px);font-weight:1000;letter-spacing:5px;color:#fff;opacity:.48;white-space:nowrap;text-shadow:0 3px 10px #000}
-.hero-zone{top:0;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
-.football-zone{top:100vh;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
-.comic-zone{top:200vh;background:radial-gradient(ellipse at center,transparent 30%,#10101066 100%)}
-.hero-zone .theme-label,.football-zone .theme-label,.comic-zone .theme-label{top:10%}
-.comic-zone .symbol{color:#ffcf3f;text-shadow:4px 4px #e52b2b}
-.comic-burst{position:absolute;font-weight:1000;font-style:italic;font-size:clamp(25px,5vw,58px);color:#ffe15a;-webkit-text-stroke:1px #7c1d1d;text-shadow:4px 4px #d72e2e,7px 7px #000;transform:rotate(-12deg);opacity:.85}
-.burst-one{left:19%;top:35%}
-.burst-two{right:18%;top:72%;transform:rotate(12deg)}
-.hero-zone .comic-burst{color:#a8e5ff;-webkit-text-stroke:1px #143e78;text-shadow:4px 4px #174c9b,7px 7px #000}
-.football-zone .comic-burst{color:#c7ff3d;-webkit-text-stroke:1px #31551a;text-shadow:4px 4px #31551a,7px 7px #000}
-.theme-watermark{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-12deg);font-size:clamp(75px,17vw,190px);font-weight:1000;letter-spacing:-8px;color:#ffffff0b;white-space:nowrap}
+
+/* CENÁRIO ILUSTRADO: desenhos vetoriais originais integrados às caixas */
+.theme-background{position:absolute;inset:0 0 auto;width:100%;height:300vh;min-height:2200px;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 8% 9%,#8e183c55,transparent 25%),radial-gradient(ellipse at 92% 35%,#174e9b55,transparent 28%),radial-gradient(ellipse at 8% 75%,#176b4850,transparent 26%),linear-gradient(180deg,#1b1019 0%,#101522 38%,#101c17 70%,#201319 100%)}
+.theme-zone{position:absolute;left:0;width:100%;height:100vh;min-height:720px;overflow:hidden;opacity:.45}
+.hero-zone{top:0}.football-zone{top:100vh}.comic-zone{top:200vh}
+.theme-label{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:clamp(12px,2vw,20px);font-weight:1000;letter-spacing:5px;color:#fff;opacity:.22;white-space:nowrap}
+.theme-watermark{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-12deg);font-size:clamp(75px,17vw,190px);font-weight:1000;letter-spacing:-8px;color:#ffffff08;white-space:nowrap}
+.comic-burst{position:absolute;font-weight:1000;font-style:italic;font-size:clamp(25px,5vw,58px);color:#ffe15a;-webkit-text-stroke:1px #7c1d1d;text-shadow:4px 4px #d72e2e,7px 7px #000;transform:rotate(-12deg);opacity:.5}
+.burst-one{left:18%;top:38%}.burst-two{right:17%;top:72%;transform:rotate(12deg)}
+
+/* Ilustrações que ultrapassam discretamente as bordas dos painéis */
+.hero{position:relative;isolation:isolate;overflow:visible}
+.hero-copy{position:relative;z-index:2;max-width:72%}
+.hero-illustration{position:absolute;z-index:3;width:clamp(145px,24vw,255px);height:auto;right:-14px;bottom:-17px;filter:drop-shadow(0 13px 12px #000b);pointer-events:none}
+.panel,.side{position:relative;isolation:isolate;overflow:visible}
+.panel-art{position:absolute;width:100px;height:115px;right:-19px;top:-33px;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 7px #000b)}
+.side-art-drawing{position:absolute;width:92px;height:112px;right:-14px;bottom:-20px;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 7px #000b)}
+.post{position:relative;isolation:isolate;overflow:visible}
+.post-frame{position:relative;margin:8px 0 4px}
+.post-frame>img{display:block;position:relative;z-index:1;width:100%;max-height:620px;object-fit:contain;background:#080808;border-radius:12px;border:1px solid #343434}
+.post-corner{position:absolute;z-index:2;width:clamp(62px,12vw,105px);height:auto;pointer-events:none;filter:drop-shadow(0 5px 5px #000c)}
+.post-corner.left{left:-17px;top:-23px;transform:rotate(-12deg)}
+.post-corner.right{right:-15px;bottom:-16px;transform:rotate(12deg)}
+.composer-art{position:absolute;width:105px;height:125px;right:-15px;top:-38px;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 7px #000b)}
 header,main,footer{position:relative;z-index:1}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101010ed;backdrop-filter:blur(12px);z-index:5}
 .nav{max-width:1050px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:1000;font-size:30px;letter-spacing:-2px}
-.logo span{color:var(--red)}
+.logo{font-weight:1000;font-size:30px;letter-spacing:-2px}.logo span{color:var(--red)}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--lime);color:#111}
 button.secondary{background:#292929;color:#fff;border:1px solid #3b3b3b}
@@ -51,8 +56,7 @@ h2{font-size:20px;margin:0 0 14px}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
 input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #414141;background:#101010;color:white;margin:7px 0 12px;font:inherit}
 textarea{min-height:85px;resize:vertical}
-.row{display:flex;gap:9px;flex-wrap:wrap}
-.row>*{flex:1}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
 .post-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
 .post-name{font-weight:900}
 .post-date{font-size:12px;color:var(--muted)}
@@ -66,48 +70,67 @@ textarea{min-height:85px;resize:vertical}
 .status.bad{border:1px solid #8d3832}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:#101010bb}
+
 @media(max-width:760px){
 .grid{grid-template-columns:1fr}
 .hero{padding:24px}
 .hero h1{letter-spacing:-2px}
 .nav{align-items:flex-start}
 .logo{font-size:26px}
-.theme-zone{padding:15px 8px;opacity:.72}
-.theme-zone .side-art{width:72px;height:140px;border-radius:15px}
-.side-art .symbol{font-size:45px}
-.side-art .art-name{font-size:9px}
-.theme-label{letter-spacing:2px;top:7%!important}
-.burst-one{left:22%;top:42%}
-.burst-two{right:20%;top:78%}
+.hero-copy{max-width:100%;padding-right:65px}
+.hero-illustration{width:130px;right:-5px;bottom:-12px;opacity:.95}
+.panel-art{width:76px;height:90px;right:-8px;top:-27px}
+.side-art-drawing{width:72px;height:90px;right:-8px;bottom:-14px}
+.post-corner{width:66px}
+.post-corner.left{left:-8px;top:-13px}
+.post-corner.right{right:-8px;bottom:-10px}
+.composer-art{width:78px;height:95px;right:-8px;top:-29px}
+.theme-label{letter-spacing:2px}
 }
 </style>
 </head>
 <body>
 
+<!-- Cenário de fundo discreto; as ilustrações principais ficam nas caixas e nas fotos -->
 <div class="theme-background" aria-hidden="true">
-  <div class="theme-zone hero-zone">
-    <div class="side-art"><span class="symbol">🛡️</span><span class="art-name">GUARDIÃO</span></div>
-    <small class="theme-label">UNIVERSO DOS HERÓIS</small>
-    <div class="side-art right"><span class="symbol">⚡</span><span class="art-name">TROVÃO</span></div>
-    <span class="comic-burst burst-one">POW!</span>
-    <span class="theme-watermark">HEROES</span>
-  </div>
-  <div class="theme-zone football-zone">
-    <div class="side-art"><span class="symbol">⚽</span><span class="art-name">FUTEBOL</span></div>
-    <small class="theme-label">PAIXÃO PELO FUTEBOL</small>
-    <div class="side-art right"><span class="symbol">🏆</span><span class="art-name">CAMPEÕES</span></div>
-    <span class="comic-burst burst-one">GOOOL!</span>
-    <span class="theme-watermark">FUTEBOL</span>
-  </div>
-  <div class="theme-zone comic-zone">
-    <div class="side-art"><span class="symbol">💥</span><span class="art-name">EXPLOSÃO</span></div>
-    <small class="theme-label">O MUNDO DOS QUADRINHOS</small>
-    <div class="side-art right"><span class="symbol">⭐</span><span class="art-name">LENDAS</span></div>
-    <span class="comic-burst burst-one">BAM!</span>
-    <span class="comic-burst burst-two">ZAP!</span>
-    <span class="theme-watermark">COMICS</span>
-  </div>
+  <div class="theme-zone hero-zone"><small class="theme-label">UNIVERSO DOS HERÓIS</small><span class="theme-watermark">HEROES</span><span class="comic-burst burst-one">POW!</span></div>
+  <div class="theme-zone football-zone"><small class="theme-label">PAIXÃO PELO FUTEBOL</small><span class="theme-watermark">FUTEBOL</span><span class="comic-burst burst-one">GOOOL!</span></div>
+  <div class="theme-zone comic-zone"><small class="theme-label">O MUNDO DOS QUADRINHOS</small><span class="theme-watermark">COMICS</span><span class="comic-burst burst-one">BAM!</span><span class="comic-burst burst-two">ZAP!</span></div>
 </div>
+
+<!-- Biblioteca de desenhos vetoriais originais, sem personagens licenciados -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="vasco-hero-drawing" viewBox="0 0 220 260">
+ <path d="M37 248Q22 188 47 137L73 111 147 108 178 145Q197 199 184 250Z" fill="#183c78" stroke="#07152d" stroke-width="8"/>
+ <path d="M69 119Q42 83 55 46Q69 9 111 12Q155 13 166 54Q175 88 145 122L111 145Z" fill="#f0b68d" stroke="#111827" stroke-width="8"/>
+ <path d="M53 60Q46 9 105 7Q165 3 169 56L147 42 119 28 91 45 68 77Z" fill="#182238" stroke="#080d18" stroke-width="8"/>
+ <path d="M76 74L101 67M123 67L148 74" stroke="#14233d" stroke-width="9" stroke-linecap="round"/>
+ <path d="M99 99Q111 108 125 98" fill="none" stroke="#8b3d35" stroke-width="6" stroke-linecap="round"/>
+ <path d="M70 126L109 154 151 125 173 153 145 184 110 171 76 188 45 153Z" fill="#d8323b" stroke="#101827" stroke-width="8"/>
+ <path d="M108 153L109 229" stroke="#f5d76e" stroke-width="8"/><path d="M50 169L10 221M168 166L208 216" stroke="#f0b68d" stroke-width="22" stroke-linecap="round"/>
+ <path d="M10 221L29 236M208 216L190 236" stroke="#101827" stroke-width="20" stroke-linecap="round"/>
+ <path d="M17 247Q107 229 201 247" fill="none" stroke="#ffcf4a" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="vasco-football-drawing" viewBox="0 0 220 250">
+ <path d="M64 52Q69 10 111 12Q153 14 157 57L147 102 79 105Z" fill="#a9663f" stroke="#171717" stroke-width="8"/>
+ <path d="M69 53Q70 8 115 10Q150 12 161 45L142 38 119 29 91 43Z" fill="#171717"/>
+ <path d="M79 77L101 72M124 72L145 77" stroke="#171717" stroke-width="8" stroke-linecap="round"/>
+ <path d="M99 93Q111 101 126 91" fill="none" stroke="#612f27" stroke-width="5" stroke-linecap="round"/>
+ <path d="M61 109L151 106 181 164 143 191 105 168 69 192 35 159Z" fill="#e8e8e8" stroke="#111" stroke-width="8"/>
+ <path d="M61 116L147 181" stroke="#d62c35" stroke-width="17"/><path d="M150 117L181 164 143 191" fill="none" stroke="#111" stroke-width="8"/>
+ <path d="M75 181L65 223 103 232 119 183M143 185L158 224 196 218 177 164" fill="#202020" stroke="#111" stroke-width="8"/>
+ <path d="M60 222L104 230 111 244 48 244Z M157 222L197 214 213 229 159 242Z" fill="#f4f4f4" stroke="#111" stroke-width="7"/>
+ <circle cx="30" cy="205" r="25" fill="#fff" stroke="#111" stroke-width="7"/><path d="M30 188L39 198 35 215 20 218 15 202Z" fill="#222"/>
+</symbol>
+
+<symbol id="vasco-comic-drawing" viewBox="0 0 220 220">
+ <path d="M109 8L130 48 174 23 167 70 212 88 174 116 202 158 153 154 139 208 107 170 69 207 65 159 13 163 44 119 7 88 56 69 45 23 88 49Z" fill="#ffcf43" stroke="#191919" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M76 87Q91 66 108 84Q126 65 145 87L138 128Q111 154 82 128Z" fill="#e43b35" stroke="#171717" stroke-width="8"/>
+ <path d="M84 96L103 101M119 101L138 96" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+ <path d="M99 119L111 127 124 117" fill="none" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+</svg>
 
 <header>
 <div class="nav">
@@ -123,14 +146,18 @@ footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:
 
 <main>
 <section class="hero">
+<div class="hero-copy">
 <div class="kicker">FOTOS • RESENHA • AMIZADE</div>
 <h1>A RESENHA<br><span>NÃO TEM</span><br>LIMITES.</h1>
 <p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p>
+</div>
+<svg class="hero-illustration" viewBox="0 0 220 260" aria-hidden="true"><use href="#vasco-hero-drawing"/></svg>
 </section>
 
 <div id="notice" class="status hidden"></div>
 
 <section id="authPanel" class="panel hidden">
+<svg class="panel-art" viewBox="0 0 220 260" aria-hidden="true"><use href="#vasco-hero-drawing"/></svg>
 <h2 id="authTitle">Entrar no VASCO</h2>
 <p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
 <form id="authForm">
@@ -152,6 +179,7 @@ footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:
 <div class="grid">
 <section>
 <section id="composer" class="panel hidden">
+<svg class="composer-art" viewBox="0 0 220 220" aria-hidden="true"><use href="#vasco-comic-drawing"/></svg>
 <h2>Solta a publicação 📸</h2>
 <p class="muted">Compartilhe uma foto com a comunidade.</p>
 <form id="postForm">
@@ -169,6 +197,7 @@ footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:
 
 <aside>
 <div class="side">
+<svg class="side-art-drawing" viewBox="0 0 220 250" aria-hidden="true"><use href="#vasco-football-drawing"/></svg>
 <h2>Bem-vindo ao VASCO</h2>
 <p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p>
 <hr>
@@ -182,6 +211,7 @@ footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:
 </div>
 
 <div class="side">
+<svg class="side-art-drawing" viewBox="0 0 220 220" aria-hidden="true"><use href="#vasco-comic-drawing"/></svg>
 <h2>O combinado é esse</h2>
 <p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p>
 </div>
@@ -353,7 +383,7 @@ async function loadPosts(){
     const name=p.profiles?.display_name||p.profiles?.username||"Membro VASCO";
     const date=new Date(p.created_at).toLocaleString("pt-BR");
 
-    el.innerHTML=`<div class="post-head"><div><div class="post-name"></div><div class="post-date">${date}</div></div></div><img loading="lazy"><p class="caption"></p><div class="actions"><button class="secondary likeBtn">♥ Curtir</button><span class="muted likeCount"></span></div><div class="comments"></div>`;
+    el.innerHTML=`<div class="post-head"><div><div class="post-name"></div><div class="post-date">${date}</div></div></div><div class="post-frame"><svg class="post-corner left" viewBox="0 0 220 260" aria-hidden="true"><use href="#vasco-hero-drawing"/></svg><img loading="lazy"><svg class="post-corner right" viewBox="0 0 220 220" aria-hidden="true"><use href="#vasco-comic-drawing"/></svg></div><p class="caption"></p><div class="actions"><button class="secondary likeBtn">♥ Curtir</button><span class="muted likeCount"></span></div><div class="comments"></div>`;
 
     el.querySelector(".post-name").textContent=name;
     el.querySelector("img").src=p.image_url;
