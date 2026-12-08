@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -37,7 +36,7 @@ textarea{min-height:85px;resize:vertical}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
 
-/* FUNDO TEMÁTICO */
+/* FUNDO */
 .theme-background{
  position:absolute;inset:0 0 auto;width:100%;height:300vh;
  min-height:2200px;overflow:hidden;pointer-events:none;z-index:0;
@@ -56,10 +55,9 @@ textarea{min-height:85px;resize:vertical}
 .football-zone{top:100vh}
 .comic-zone{top:200vh}
 .theme-label{
- position:absolute;left:50%;top:12%;
- transform:translateX(-50%);font-size:clamp(12px,2vw,20px);
- font-weight:1000;letter-spacing:5px;color:#fff;opacity:.22;
- white-space:nowrap;
+ position:absolute;left:50%;top:12%;transform:translateX(-50%);
+ font-size:clamp(12px,2vw,20px);font-weight:1000;
+ letter-spacing:5px;color:#fff;opacity:.22;white-space:nowrap;
 }
 .theme-watermark{
  position:absolute;left:50%;top:55%;
@@ -77,66 +75,43 @@ textarea{min-height:85px;resize:vertical}
 .burst-one{left:18%;top:38%}
 .burst-two{right:17%;top:72%;transform:rotate(12deg)}
 
-/* ILUSTRAÇÕES */
+/* PERSONAGENS NAS CAIXAS */
 .hero,.panel,.side,.post{position:relative;isolation:isolate;overflow:visible}
 .hero-copy{position:relative;z-index:2;max-width:72%}
+
 .hero-illustration{
  position:absolute;z-index:3;width:clamp(145px,24vw,255px);
  height:auto;right:-14px;bottom:-17px;
  filter:drop-shadow(0 13px 12px #000b);pointer-events:none;
 }
-.panel-art{
- position:absolute;width:100px;height:115px;
- right:-19px;top:-33px;z-index:3;
- pointer-events:none;filter:drop-shadow(0 8px 7px #000b);
+
+/* PERSONAGENS DOS DOIS LADOS DAS CAIXAS */
+.box-hero{
+ position:absolute;width:85px;height:105px;
+ z-index:3;pointer-events:none;
+ filter:drop-shadow(0 8px 7px #000b);
 }
-.side-art-drawing{
- position:absolute;width:92px;height:112px;
- right:-14px;bottom:-20px;z-index:2;
- pointer-events:none;filter:drop-shadow(0 8px 7px #000b);
-}
-.composer-art{
- position:absolute;width:105px;height:125px;
- right:-15px;top:-38px;z-index:3;
- pointer-events:none;filter:drop-shadow(0 8px 7px #000b);
-}
-.post-frame{position:relative;margin:8px 0 4px}
+.box-hero.left{left:-27px;top:50%;transform:translateY(-50%) rotate(-8deg)}
+.box-hero.right{right:-27px;top:50%;transform:translateY(-50%) rotate(8deg)}
+.panel-art{position:absolute;width:85px;height:105px;right:-15px;top:-30px;z-index:3;pointer-events:none}
+.side-art-drawing{position:absolute;width:85px;height:105px;right:-15px;bottom:-18px;z-index:3;pointer-events:none}
+.composer-art{position:absolute;width:95px;height:115px;right:-15px;top:-35px;z-index:3;pointer-events:none}
+
+/* PERSONAGENS NAS FOTOS */
+.post-frame{position:relative;margin:18px 0 12px}
 .post-frame>img{
  display:block;position:relative;z-index:1;width:100%;
  max-height:620px;object-fit:contain;background:#080808;
  border-radius:12px;border:1px solid #343434;
 }
 .post-corner{
- position:absolute;z-index:2;width:clamp(65px,12vw,108px);
+ position:absolute;z-index:2;width:clamp(75px,13vw,115px);
  height:auto;pointer-events:none;
- filter:drop-shadow(0 5px 5px #000c);
- transition:transform .25s ease;
+ filter:drop-shadow(0 7px 7px #000c);
 }
-.post-corner.left{left:-22px;top:-25px;transform:rotate(-13deg)}
-.post-corner.right{right:-22px;bottom:-20px;transform:rotate(13deg)}
-.post-corner.left:hover{transform:rotate(-5deg) scale(1.08)}
-.post-corner.right:hover{transform:rotate(5deg) scale(1.08)}
+.post-corner.left{left:-22px;top:-28px;transform:rotate(-13deg)}
+.post-corner.right{right:-22px;bottom:-24px;transform:rotate(13deg)}
 
-/* DETALHES ESPALHADOS */
-.panel-decoration{
- position:absolute;pointer-events:none;z-index:2;
- width:64px;height:76px;opacity:.9;
- filter:drop-shadow(0 7px 7px #000b);
-}
-.decoration-left{left:-28px;bottom:12px;transform:rotate(-15deg)}
-.decoration-right{right:-25px;top:18px;transform:rotate(12deg)}
-.comic-stamp{
- position:absolute;pointer-events:none;z-index:2;
- font-weight:1000;font-style:italic;
- font-size:17px;letter-spacing:1px;
- color:#c9a85a;opacity:.55;
- transform:rotate(-13deg);
- text-shadow:2px 2px #000;
-}
-.stamp-left{left:-24px;top:35px}
-.stamp-right{right:-22px;bottom:24px;transform:rotate(12deg)}
-
-/* ESTRUTURA */
 header{
  border-bottom:1px solid var(--line);position:sticky;top:0;
  background:#101010ed;backdrop-filter:blur(12px);z-index:5;
@@ -149,6 +124,7 @@ header{
 .logo span{color:var(--red)}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 main{max-width:1050px;margin:28px auto;padding:0 18px;position:relative;z-index:1}
+
 .hero{
  border:1px solid #343434;border-radius:20px;padding:32px;
  background:
@@ -164,7 +140,7 @@ main{max-width:1050px;margin:28px auto;padding:0 18px;position:relative;z-index:
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
 .panel,.post,.side{
  background:#191919f5;border:1px solid var(--line);
- border-radius:16px;padding:18px;margin-bottom:16px;
+ border-radius:16px;padding:18px;margin-bottom:20px;
  box-shadow:0 8px 30px #0006;
 }
 h2{font-size:20px;margin:0 0 14px}
@@ -181,15 +157,6 @@ h2{font-size:20px;margin:0 0 14px}
 .status.bad{border:1px solid #8d3832}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:#101010bb}
-
-/* CORES E ACABAMENTO */
-.hero,.panel,.side,.post{border-color:#353535}
-.hero:before,.panel:before,.side:before{
- content:"";position:absolute;inset:0;border-radius:inherit;
- pointer-events:none;z-index:-1;
-}
-.panel:nth-child(odd){box-shadow:0 8px 30px #0006,inset 0 1px #ffffff08}
-.side:nth-child(odd){background:linear-gradient(145deg,#1d1d1d,#171717)}
 .post{border-left:2px solid #6b4245}
 #composer{border-top:2px solid #687d55}
 #authPanel{border-top:2px solid #4c6281}
@@ -202,19 +169,15 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
  .logo{font-size:26px}
  .hero-copy{max-width:100%;padding-right:65px}
  .hero-illustration{width:130px;right:-5px;bottom:-12px}
- .panel-art{width:76px;height:90px;right:-8px;top:-27px}
- .side-art-drawing{width:72px;height:90px;right:-8px;bottom:-14px}
- .post-corner{width:66px}
- .post-corner.left{left:-9px;top:-14px}
- .post-corner.right{right:-9px;bottom:-12px}
- .composer-art{width:78px;height:95px;right:-8px;top:-29px}
+ .box-hero{width:65px;height:82px}
+ .box-hero.left{left:-12px}
+ .box-hero.right{right:-12px}
+ .post-corner{width:76px}
+ .post-corner.left{left:-12px;top:-17px}
+ .post-corner.right{right:-12px;bottom:-15px}
+ .panel-art,.side-art-drawing{width:70px;height:85px;right:-8px}
+ .composer-art{width:75px;height:90px;right:-8px}
  .theme-label{letter-spacing:2px}
- .panel-decoration{width:48px;height:58px}
- .decoration-left{left:-12px;bottom:5px}
- .decoration-right{right:-10px;top:8px}
- .comic-stamp{font-size:13px}
- .stamp-left{left:-8px}
- .stamp-right{right:-8px}
 }
 </style>
 </head>
@@ -254,12 +217,11 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
 
 <symbol id="hulk" viewBox="0 0 220 260">
  <path d="M36 253Q18 182 47 128L77 106 146 106 178 132Q200 198 184 253Z" fill="#27883e" stroke="#101010" stroke-width="9"/>
- <path d="M48 134L15 176 38 207 76 177M171 133L205 174 183 207 147 177" fill="#27883e" stroke="#101010" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M48 134L15 176 38 207 76 177M171 133L205 174 183 207 147 177" fill="#27883e" stroke="#101010" stroke-width="12"/>
  <path d="M67 21Q110 -1 153 23L164 69 149 118 110 145 70 118 55 69Z" fill="#43b64f" stroke="#101010" stroke-width="9"/>
  <path d="M60 38L79 9 91 32 110 4 127 32 149 10 162 42" fill="#262626" stroke="#101010" stroke-width="7"/>
  <path d="M73 67L100 73M120 73L147 67" stroke="#111" stroke-width="10" stroke-linecap="round"/>
- <path d="M83 91Q109 113 139 89" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
- <path d="M91 93L103 105 114 97 126 105 136 91" fill="#fff" stroke="#111" stroke-width="3"/>
+ <path d="M83 91Q109 113 139 89" fill="none" stroke="#111" stroke-width="9"/>
  <path d="M77 183L69 235 103 251 112 191M145 183L154 235 119 251 108 191" fill="#512c75" stroke="#111" stroke-width="8"/>
 </symbol>
 
@@ -276,8 +238,7 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
  <path d="M37 252Q27 180 54 131L80 111 143 111 170 135Q192 196 181 252Z" fill="#244a83" stroke="#111" stroke-width="9"/>
  <path d="M110 16Q158 16 164 63L153 111 110 139 67 111 56 63Q64 16 110 16Z" fill="#244a83" stroke="#111" stroke-width="9"/>
  <path d="M63 52L110 17 157 52 151 89 110 116 69 89Z" fill="#c9c9c9" stroke="#111" stroke-width="6"/>
- <path d="M84 66L103 72M117 72L136 66" stroke="#111" stroke-width="7" stroke-linecap="round"/>
- <path d="M95 91L110 99 125 91" fill="none" stroke="#111" stroke-width="5"/>
+ <path d="M84 66L103 72M117 72L136 66" stroke="#111" stroke-width="7"/>
  <path d="M110 23L119 43 141 44 125 59 130 81 110 69 90 81 95 59 79 44 101 43Z" fill="#e6e6e6"/>
  <circle cx="34" cy="209" r="28" fill="#c9c9c9" stroke="#111" stroke-width="7"/>
  <circle cx="34" cy="209" r="17" fill="#b52c35"/>
@@ -288,10 +249,9 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
  <path d="M38 253Q24 184 52 132L80 109 145 109 173 135Q194 196 183 253Z" fill="#394b76" stroke="#111" stroke-width="9"/>
  <path d="M69 21Q110 5 151 23L164 71 148 118 110 140 72 118 56 71Z" fill="#e6b78c" stroke="#111" stroke-width="8"/>
  <path d="M59 49Q62 9 110 8Q158 9 162 49L147 43 129 20 110 43 91 20 73 43Z" fill="#9b6940" stroke="#111" stroke-width="6"/>
- <path d="M77 71L100 75M120 75L143 71" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+ <path d="M77 71L100 75M120 75L143 71" stroke="#222" stroke-width="8"/>
  <path d="M94 97Q110 105 127 97" fill="none" stroke="#743c31" stroke-width="5"/>
  <path d="M70 119L110 151 150 119 175 154 145 183 110 168 75 183 45 154Z" fill="#7c3035" stroke="#111" stroke-width="8"/>
- <path d="M82 150L110 169 138 150" fill="none" stroke="#d2b36b" stroke-width="7"/>
 </symbol>
 
 <symbol id="black-panther" viewBox="0 0 220 260">
@@ -308,9 +268,7 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
  <path d="M58 48L34 5 88 27 110 10 132 27 186 5 162 48 151 102 110 135 69 102Z" fill="#d4a92f" stroke="#111" stroke-width="9"/>
  <path d="M67 55L94 69 89 87 67 77Z M153 55L126 69 131 87 153 77Z" fill="#f5f5f5" stroke="#111" stroke-width="5"/>
  <path d="M75 96L99 99M121 99L145 96" stroke="#111" stroke-width="8"/>
- <path d="M93 111L110 117 127 111" fill="none" stroke="#111" stroke-width="6"/>
  <path d="M74 124L110 153 146 124 174 155 144 185 110 171 76 185 46 155Z" fill="#d5aa31" stroke="#111" stroke-width="8"/>
- <path d="M22 208L8 236M32 210L24 241M198 208L212 236M188 210L196 241" stroke="#d0d5dd" stroke-width="6" stroke-linecap="round"/>
 </symbol>
 
 <symbol id="deadpool" viewBox="0 0 220 260">
@@ -318,151 +276,8 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
  <path d="M110 15Q158 15 165 62L153 111 110 140 67 111 55 62Q63 15 110 15Z" fill="#b92b32" stroke="#111" stroke-width="9"/>
  <path d="M109 17L110 137" stroke="#171717" stroke-width="8"/>
  <path d="M64 47Q81 30 101 55L94 88Q73 92 64 47Z M156 47Q139 30 119 55L126 88Q147 92 156 47Z" fill="#171717" stroke="#111" stroke-width="5"/>
- <path d="M75 122L110 153 140 122 167 154 143 184 110 170 77 184 53 154Z" fill="#20242b" stroke="#111" stroke-width="8"/>
-</symbol>
-
-<symbol id="doctor-strange" viewBox="0 0 220 260">
- <path d="M28 252L50 135 80 110 140 110 170 135 193 252Z" fill="#772c30" stroke="#111" stroke-width="9"/>
- <path d="M110 16Q151 16 160 58L148 105 110 130 72 105 60 58Q68 16 110 16Z" fill="#e2b38d" stroke="#111" stroke-width="8"/>
- <path d="M65 48Q75 3 110 8Q145 3 155 48L136 36 119 20 107 39 91 21 77 42Z" fill="#39251f" stroke="#111" stroke-width="7"/>
- <path d="M77 65L99 72M121 72L143 65" stroke="#222" stroke-width="7"/>
- <path d="M91 96Q110 107 129 96" fill="none" stroke="#63362d" stroke-width="5"/>
- <path d="M78 127L110 153 142 127 160 161 110 190 60 161Z" fill="#b52f32" stroke="#111" stroke-width="7"/>
- <path d="M90 150L110 166 130 150" fill="none" stroke="#d8b15c" stroke-width="7"/>
-</symbol>
-
-<symbol id="scarlet-witch" viewBox="0 0 220 260">
- <path d="M35 252Q24 180 53 130L80 110 142 110 170 135Q192 197 181 252Z" fill="#6d2636" stroke="#111" stroke-width="9"/>
- <path d="M110 20Q154 20 161 66L151 112 110 139 69 112 59 66Q66 20 110 20Z" fill="#d7a98f" stroke="#111" stroke-width="8"/>
- <path d="M63 54L49 8 93 29 110 3 128 29 171 8 157 54 143 43 110 62 77 43Z" fill="#9d263a" stroke="#111" stroke-width="7"/>
- <path d="M77 72L99 76M121 76L143 72" stroke="#39212a" stroke-width="7"/>
- <path d="M92 100Q110 108 128 100" fill="none" stroke="#8b4545" stroke-width="5"/>
- <path d="M76 130L110 155 144 130 165 163 110 193 55 163Z" fill="#8e293b" stroke="#111" stroke-width="8"/>
- <path d="M65 178L37 220M155 178L183 220" stroke="#9b2d43" stroke-width="15" stroke-linecap="round"/>
-</symbol>
-
-<symbol id="loki" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#31533e" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q151 17 160 61L149 108 110 135 71 108 60 61Q69 17 110 17Z" fill="#e0b99c" stroke="#111" stroke-width="8"/>
- <path d="M68 40L25 4 81 23 110 9 139 23 195 4 152 40 138 58 110 43 82 58Z" fill="#c6a74b" stroke="#111" stroke-width="7"/>
- <path d="M78 67L99 72M121 72L142 67" stroke="#222" stroke-width="7"/>
- <path d="M93 95Q110 103 127 95" fill="none" stroke="#734b42" stroke-width="5"/>
- <path d="M76 126L110 153 144 126 165 160 110 190 55 160Z" fill="#31533e" stroke="#111" stroke-width="8"/>
- <path d="M84 143L110 160 136 143" fill="none" stroke="#d5b95e" stroke-width="7"/>
-</symbol>
-
-<symbol id="ant-man" viewBox="0 0 220 260">
- <path d="M38 252Q26 183 53 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#792d32" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q154 17 163 64L151 112 110 139 69 112 57 64Q66 17 110 17Z" fill="#9c3537" stroke="#111" stroke-width="8"/>
- <path d="M71 43L149 43 158 91 110 119 62 91Z" fill="#252c33" stroke="#111" stroke-width="7"/>
- <path d="M76 66L101 71 98 85 77 82Z M144 66L119 71 122 85 143 82Z" fill="#b6dce8" stroke="#111" stroke-width="4"/>
- <path d="M110 23L110 114" stroke="#d1d1d1" stroke-width="5"/>
- <path d="M78 130L110 153 142 130 164 160 110 190 56 160Z" fill="#a52e34" stroke="#111" stroke-width="8"/>
-</symbol>
-
-<symbol id="vision" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#4c746c" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 163 64L151 112 110 139 69 112 57 64Q67 17 110 17Z" fill="#bd4546" stroke="#111" stroke-width="8"/>
- <path d="M65 54L110 30 155 54 146 90 110 111 74 90Z" fill="#d7b75a" stroke="#111" stroke-width="6"/>
- <path d="M75 68L101 74M119 74L145 68" stroke="#1b3436" stroke-width="8"/>
- <path d="M92 95L110 103 128 95" fill="none" stroke="#642e30" stroke-width="5"/>
- <path d="M77 130L110 153 143 130 164 160 110 190 56 160Z" fill="#657e73" stroke="#111" stroke-width="8"/>
- <path d="M91 148L110 163 129 148" fill="none" stroke="#d3b45b" stroke-width="6"/>
-</symbol>
-
-<symbol id="black-widow" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#34343a" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#e3b99c" stroke="#111" stroke-width="8"/>
- <path d="M60 57Q49 9 108 7Q170 5 160 66L145 46 129 24 110 45 90 24 74 48Z" fill="#8b382e" stroke="#111" stroke-width="7"/>
- <path d="M77 70L99 75M121 75L143 70" stroke="#222" stroke-width="7"/>
- <path d="M94 96Q110 104 126 96" fill="none" stroke="#9b6256" stroke-width="5"/>
- <path d="M77 128L110 153 143 128 164 160 110 190 56 160Z" fill="#292a30" stroke="#111" stroke-width="8"/>
- <path d="M91 147L110 163 129 147" fill="none" stroke="#b58d4e" stroke-width="6"/>
-</symbol>
-
-<symbol id="hawkeye" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#55445d" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#d9b18f" stroke="#111" stroke-width="8"/>
- <path d="M60 53Q69 7 110 8Q151 7 160 53L144 43 110 31 76 43Z" fill="#352a29" stroke="#111" stroke-width="7"/>
- <path d="M76 69L99 74M121 74L144 69" stroke="#252525" stroke-width="7"/>
- <path d="M92 96Q110 103 128 96" fill="none" stroke="#74483d" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#51425a" stroke="#111" stroke-width="8"/>
- <path d="M26 45L192 235" stroke="#c9b078" stroke-width="5"/>
-</symbol>
-
-<symbol id="captain-marvel" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#263e71" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#d9b18f" stroke="#111" stroke-width="8"/>
- <path d="M62 54Q57 0 110 8Q163 0 158 54L143 38 130 24 110 47 90 24 77 38Z" fill="#c28a35" stroke="#111" stroke-width="7"/>
- <path d="M77 69L99 74M121 74L143 69" stroke="#292929" stroke-width="7"/>
- <path d="M93 96Q110 104 127 96" fill="none" stroke="#8c5145" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#24477d" stroke="#111" stroke-width="8"/>
- <path d="M110 139L119 158 140 160 124 174 128 194 110 183 92 194 96 174 80 160 101 158Z" fill="#d6b34e" stroke="#111" stroke-width="4"/>
-</symbol>
-
-<symbol id="groot" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#6d573b" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#a27d4e" stroke="#111" stroke-width="8"/>
- <path d="M71 45L48 15 91 30 110 7 129 30 172 15 149 45" fill="#69804c" stroke="#111" stroke-width="7"/>
- <path d="M77 69L99 74M121 74L143 69" stroke="#332c23" stroke-width="8"/>
- <path d="M93 96Q110 105 127 96" fill="none" stroke="#49362a" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#756044" stroke="#111" stroke-width="8"/>
- <path d="M80 137L65 158M140 137L155 158M110 154L110 187" stroke="#a68a5d" stroke-width="5"/>
-</symbol>
-
-<symbol id="rocket" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#5b5143" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#a77b4b" stroke="#111" stroke-width="8"/>
- <path d="M66 43L39 15 77 23 91 39M154 43L181 15 143 23 129 39" fill="#b47e4c" stroke="#111" stroke-width="7"/>
- <path d="M74 70L101 77M119 77L146 70" stroke="#222" stroke-width="9"/>
- <path d="M91 97L110 106 129 97" fill="none" stroke="#443128" stroke-width="6"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#555b50" stroke="#111" stroke-width="8"/>
-</symbol>
-
-<symbol id="star-lord" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#6a3834" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#b8a18e" stroke="#111" stroke-width="8"/>
- <path d="M66 44L154 44 166 85 147 109 73 109 54 85Z" fill="#b38b4d" stroke="#111" stroke-width="7"/>
- <path d="M77 65L100 70M120 70L143 65" stroke="#d4d7d9" stroke-width="8"/>
- <path d="M94 96Q110 102 126 96" fill="none" stroke="#47332e" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#7b3935" stroke="#111" stroke-width="8"/>
-</symbol>
-
-<symbol id="falcon" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#a43c36" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#9d7058" stroke="#111" stroke-width="8"/>
- <path d="M58 54L110 22 162 54 148 83 110 70 72 83Z" fill="#292c35" stroke="#111" stroke-width="7"/>
- <path d="M77 69L99 75M121 75L143 69" stroke="#b9d5df" stroke-width="8"/>
- <path d="M92 96Q110 104 128 96" fill="none" stroke="#523a32" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#9c3434" stroke="#111" stroke-width="8"/>
- <path d="M52 139L8 111 25 166 58 178M168 139L212 111 195 166 162 178" fill="#363d4a" stroke="#111" stroke-width="7"/>
-</symbol>
-
-<symbol id="winter-soldier" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#414c5b" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#d3ac91" stroke="#111" stroke-width="8"/>
- <path d="M62 45Q82 8 110 12Q145 8 159 45L144 38 110 32 76 38Z" fill="#342c2a" stroke="#111" stroke-width="7"/>
- <path d="M77 69L99 74M121 74L143 69" stroke="#222" stroke-width="7"/>
- <path d="M92 96Q110 104 128 96" fill="none" stroke="#744b3d" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#3c4654" stroke="#111" stroke-width="8"/>
- <path d="M145 140L180 166 169 218 137 196Z" fill="#aeb4ba" stroke="#111" stroke-width="7"/>
- <path d="M150 157L167 168 154 181 174 191" fill="none" stroke="#a52d35" stroke-width="6"/>
-</symbol>
-
-<symbol id="wasp" viewBox="0 0 220 260">
- <path d="M37 252Q26 183 54 132L80 110 143 110 170 135Q192 196 182 252Z" fill="#a78c37" stroke="#111" stroke-width="9"/>
- <path d="M110 17Q153 17 162 63L151 110 110 137 69 110 58 63Q67 17 110 17Z" fill="#d9b18f" stroke="#111" stroke-width="8"/>
- <path d="M70 52L110 16 150 52 140 77 110 63 80 77Z" fill="#c2a347" stroke="#111" stroke-width="7"/>
- <path d="M76 69L99 75M121 75L144 69" stroke="#252525" stroke-width="8"/>
- <path d="M92 96Q110 104 128 96" fill="none" stroke="#744b3d" stroke-width="5"/>
- <path d="M76 128L110 153 144 128 165 160 110 190 55 160Z" fill="#9d853b" stroke="#111" stroke-width="8"/>
- <path d="M72 133Q10 80 18 145Q34 177 79 164M148 133Q210 80 202 145Q186 177 141 164" fill="#b7c9d2" fill-opacity=".7" stroke="#111" stroke-width="5"/>
-</symbol>
-
-<symbol id="comic-burst" viewBox="0 0 220 220">
- <path d="M109 8L130 48 174 23 167 70 212 88 174 116 202 158 153 154 139 208 107 170 69 207 65 159 13 163 44 119 7 88 56 69 45 23 88 49Z" fill="#d5b44f" stroke="#191919" stroke-width="9" stroke-linejoin="round"/>
- <path d="M76 87Q91 66 108 84Q126 65 145 87L138 128Q111 154 82 128Z" fill="#9e3535" stroke="#171717" stroke-width="8"/>
- <path d="M84 96L103 101M119 101L138 96" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+ <path d="M75 57L95 67M145 57L125 67" stroke="#f5f5f5" stroke-width="5"/>
+ <path d="M80 122L110 153 140 122 167 154 143 184 110 170 77 184 53 154Z" fill="#20242b" stroke="#111" stroke-width="8"/>
 </symbol>
 </svg>
 
@@ -486,14 +301,13 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
   <p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p>
  </div>
  <svg class="hero-illustration" viewBox="0 0 220 260" aria-hidden="true"><use href="#iron-man"/></svg>
- <span class="comic-stamp stamp-left">POW!</span>
 </section>
 
 <div id="notice" class="status hidden"></div>
 
 <section id="authPanel" class="panel hidden">
- <svg class="panel-art" viewBox="0 0 220 260" aria-hidden="true"><use href="#spider-man"/></svg>
- <svg class="panel-decoration decoration-left" viewBox="0 0 220 260" aria-hidden="true"><use href="#wasp"/></svg>
+ <svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg>
+ <svg class="panel-art" viewBox="0 0 220 260"><use href="#spider-man"/></svg>
  <h2 id="authTitle">Entrar no VASCO</h2>
  <p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
  <form id="authForm">
@@ -515,8 +329,8 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
 <div class="grid">
  <section>
   <section id="composer" class="panel hidden">
-   <svg class="composer-art" viewBox="0 0 220 260" aria-hidden="true"><use href="#hulk"/></svg>
-   <svg class="panel-decoration decoration-left" viewBox="0 0 220 260" aria-hidden="true"><use href="#captain-marvel"/></svg>
+   <svg class="box-hero left" viewBox="0 0 220 260"><use href="#captain-america"/></svg>
+   <svg class="composer-art" viewBox="0 0 220 260"><use href="#hulk"/></svg>
    <h2>Solta a publicação 📸</h2>
    <p class="muted">Compartilhe uma foto com a comunidade.</p>
    <form id="postForm">
@@ -534,8 +348,8 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
 
  <aside>
   <div class="side">
-   <svg class="side-art-drawing" viewBox="0 0 220 260" aria-hidden="true"><use href="#captain-america"/></svg>
-   <svg class="panel-decoration decoration-left" viewBox="0 0 220 260" aria-hidden="true"><use href="#rocket"/></svg>
+   <svg class="box-hero left" viewBox="0 0 220 260"><use href="#thor"/></svg>
+   <svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#black-panther"/></svg>
    <h2>Bem-vindo ao VASCO</h2>
    <p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p>
    <hr>
@@ -543,30 +357,25 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
   </div>
 
   <div id="adminPanel" class="side hidden">
-   <svg class="side-art-drawing" viewBox="0 0 220 260" aria-hidden="true"><use href="#doctor-strange"/></svg>
+   <svg class="box-hero left" viewBox="0 0 220 260"><use href="#deadpool"/></svg>
+   <svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#iron-man"/></svg>
    <h2>Administração</h2>
    <p class="muted">Contas aguardando aprovação.</p>
    <div id="pendingUsers" class="muted">Carregando...</div>
   </div>
 
   <div class="side">
-   <svg class="side-art-drawing" viewBox="0 0 220 260" aria-hidden="true"><use href="#black-panther"/></svg>
-   <svg class="panel-decoration decoration-left" viewBox="0 0 220 260" aria-hidden="true"><use href="#falcon"/></svg>
+   <svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg>
+   <svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#captain-america"/></svg>
    <h2>O combinado é esse</h2>
    <p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p>
   </div>
 
   <div class="side">
-   <svg class="side-art-drawing" viewBox="0 0 220 260" aria-hidden="true"><use href="#thor"/></svg>
-   <svg class="panel-decoration decoration-left" viewBox="0 0 220 260" aria-hidden="true"><use href="#scarlet-witch"/></svg>
+   <svg class="box-hero left" viewBox="0 0 220 260"><use href="#spider-man"/></svg>
+   <svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#thor"/></svg>
    <h2>Resenha de outro nível</h2>
    <p class="muted">Cada publicação conta uma história. Faça parte dela.</p>
-  </div>
-
-  <div class="side">
-   <svg class="side-art-drawing" viewBox="0 0 220 260" aria-hidden="true"><use href="#loki"/></svg>
-   <h2>Um universo de histórias</h2>
-   <p class="muted">Momentos únicos, boas lembranças e muita resenha.</p>
   </div>
  </aside>
 </div>
@@ -679,6 +488,7 @@ async function refresh(){
  if(profile?.is_admin)await loadPending();
 }
 
+/* PERSONAGENS DIFERENTES NAS FOTOS */
 async function loadPosts(){
  const box=$("posts");
  box.innerHTML='<div class="status">Carregando publicações...</div>';
@@ -698,12 +508,9 @@ async function loadPosts(){
  }
  box.innerHTML="";
 
- /* UM PERSONAGEM DIFERENTE POR PUBLICAÇÃO.
-    A lista não se repete: depois dela, não há novos desenhos no feed. */
  const characters=[
-  "wolverine","deadpool","ant-man","vision","black-widow",
-  "hawkeye","captain-marvel","groot","rocket","star-lord",
-  "falcon","winter-soldier","wasp"
+  "spider-man","thor","hulk","black-panther",
+  "wolverine","deadpool","captain-america","iron-man"
  ];
 
  r.data.forEach((p,i)=>{
@@ -711,19 +518,19 @@ async function loadPosts(){
   el.className="post";
   const name=p.profiles?.display_name||p.profiles?.username||"Membro VASCO";
   const date=new Date(p.created_at).toLocaleString("pt-BR");
-  const character=characters[i];
 
-  const art=character
-   ?`<svg class="post-corner ${i%2===0?"left":"right"}" viewBox="0 0 220 260" aria-hidden="true"><use href="#${character}"/></svg>`
-   :"";
+  /* Dois heróis diferentes por foto */
+  const left=characters[(i*2)%characters.length];
+  const right=characters[(i*2+1)%characters.length];
 
   el.innerHTML=`
    <div class="post-head">
     <div><div class="post-name"></div><div class="post-date">${date}</div></div>
    </div>
    <div class="post-frame">
-    ${art}
+    <svg class="post-corner left" viewBox="0 0 220 260" aria-hidden="true"><use href="#${left}"/></svg>
     <img loading="lazy" alt="Foto publicada na comunidade">
+    <svg class="post-corner right" viewBox="0 0 220 260" aria-hidden="true"><use href="#${right}"/></svg>
    </div>
    <p class="caption"></p>
    <div class="actions">
