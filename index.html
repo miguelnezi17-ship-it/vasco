@@ -61,8 +61,8 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 </main>
 <footer>VASCO • A RESENHA NÃO TEM LIMITES.</footer>
 <script>
-const SUPABASE_URL = "SUA_API_URL";
-const SUPABASE_ANON_KEY = "SUA_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://pahitffndsbhcyomluge.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_WsI71JaCiSeeqv7Wc4TeAg_HLNjI3zy";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null, profile = null, signupMode = false;
