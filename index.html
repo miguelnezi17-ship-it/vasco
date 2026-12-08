@@ -184,7 +184,7 @@ async function refresh(){
 
   $("accountInfo").textContent=session?(profile?.display_name||profile?.username||session.user.email)+" • "+(profile?.approval_status||"conta"):"Você está navegando como visitante.";
 
-  const approved=profile?.approval_status==="approved";
+  $("composer").classList.toggle("hidden",!session);
   $("composer").classList.toggle("hidden",!approved);
   $("adminPanel").classList.toggle("hidden",!profile?.is_admin);
 
@@ -250,7 +250,7 @@ async function likePost(postId){
 $("postForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  if(!session||profile?.approval_status!=="approved")return message("Sua conta precisa estar aprovada para publicar.",true);
+  if(!session)return message("Entre na sua conta para publicar.",true);
 
   const file=$("photo").files[0];
   if(!file)return;
