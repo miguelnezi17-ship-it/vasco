@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -41,13 +42,18 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 <div id="notice" class="status hidden"></div>
 <section id="authPanel" class="panel hidden">
 <h2 id="authTitle">Entrar no VASCO</h2><p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
-<form id="authForm"><div id="displayNameWrap" class="hidden">
+<form id="authForm">
+<div id="displayNameWrap" class="hidden">
   <label class="muted">Nome</label>
   <input id="displayName" type="text" maxlength="40" placeholder="Seu nome">
-  
+
   <label class="muted">Nome de usuário (@)</label>
-  <input id="username" type="text" maxlength="20" placeholder="seuusuario">
-</div><label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com"><label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"><button id="authSubmit" type="submit">Entrar</button></form>
+  <input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username">
+</div>
+<label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+<label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+<button id="authSubmit" type="submit">Entrar</button>
+</form>
 <p class="muted" id="authSwitch">Ainda não tem conta? Use “Criar conta” no topo.</p>
 </section>
 <div class="grid">
@@ -73,39 +79,261 @@ const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.inc
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null, profile = null, signupMode = false;
 const $ = id => document.getElementById(id);
-function message(msg, bad=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","bad","good");$("notice").classList.add(bad?"bad":"good");}
-function clearMessage(){$("notice").classList.add("hidden");}
-function authBox(signup){signupMode=signup;$("authPanel").classList.remove("hidden");$("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";$("authIntro").textContent=signup?"Crie seu acesso. Depois, sua conta passará por aprovação para publicar.":"Acesse sua conta para participar da comunidade.";$("authSubmit").textContent=signup?"Criar conta":"Entrar";$("password").autocomplete=signup?"new-password":"current-password";window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});}
-$("loginBtn").onclick=()=>authBox(false);$("signupBtn").onclick=()=>authBox(true);$("feedBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return message("Falta configurar a conexão com o Supabase no arquivo index.html.",true);const email=$("email").value.trim(),password=$("password").value;let result;
-if(signupMode) result=await db.auth.signUp({email,password});
-else result=await db.auth.signInWithPassword({email,password});
-if(result.error)return message(result.error.message,true);
-if(signupMode){message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada. Depois entre na conta.");$("authPanel").classList.add("hidden");}
-else{message("Login realizado. Bem-vindo!");await refresh();}
+
+function message(msg, bad=false){
+  $("notice").textContent=msg;
+  $("notice").classList.remove("hidden","bad","good");
+  $("notice").classList.add(bad?"bad":"good");
+}
+
+function clearMessage(){
+  $("notice").classList.add("hidden");
+}
+
+function authBox(signup){
+  signupMode=signup;
+  $("authPanel").classList.remove("hidden");
+  $("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";
+  $("authIntro").textContent=signup?"Crie sua conta para participar da comunidade.":"Acesse sua conta para participar da comunidade.";
+  $("authSubmit").textContent=signup?"Criar conta":"Entrar";
+  $("password").autocomplete=signup?"new-password":"current-password";
+
+  $("displayNameWrap").classList.toggle("hidden",!signup);
+  $("displayName").required=signup;
+  $("username").required=signup;
+
+  clearMessage();
+  window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
+}
+
+$("loginBtn").onclick=()=>authBox(false);
+$("signupBtn").onclick=()=>authBox(true);
+$("feedBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if(!db)return message("Falta configurar a conexão com o Supabase no arquivo index.html.",true);
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  let result;
+
+  if(signupMode){
+    const displayName=$("displayName").value.trim();
+    const username=$("username").value.trim().replace(/^@/,"").toLowerCase();
+
+    if(!displayName)return message("Digite seu nome.",true);
+
+    if(!/^[a-z0-9_]{3,20}$/.test(username)){
+      return message("O nome de usuário deve ter de 3 a 20 caracteres, usando apenas letras, números e underline.",true);
+    }
+
+    $("username").value=username;
+
+    result=await db.auth.signUp({
+      email,
+      password,
+      options:{
+        data:{
+          display_name:displayName,
+          username:username
+        }
+      }
+    });
+  }else{
+    result=await db.auth.signInWithPassword({email,password});
+  }
+
+  if(result.error)return message(result.error.message,true);
+
+  if(signupMode){
+    message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada. Depois entre na conta.");
+    $("authForm").reset();
+    $("authPanel").classList.add("hidden");
+  }else{
+    message("Login realizado. Bem-vindo!");
+    await refresh();
+  }
 });
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();await refresh();message("Você saiu da sua conta.");};
-async function refresh(){if(!db){$("posts").innerHTML='<div class="status bad">O site está montado, mas ainda falta conectar o Supabase.</div>';return;}
-const {data}=await db.auth.getSession();session=data.session;profile=null;
-if(session){const r=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();profile=r.data;}
-$("loginBtn").classList.toggle("hidden",!!session);$("signupBtn").classList.toggle("hidden",!!session);$("logoutBtn").classList.toggle("hidden",!session);
-$("accountInfo").textContent=session?(profile?.display_name||profile?.username||session.user.email)+" • "+(profile?.approval_status||"conta"):"Você está navegando como visitante.";
-const approved=profile?.approval_status==="approved";$("composer").classList.toggle("hidden",!approved);$("adminPanel").classList.toggle("hidden",!profile?.is_admin);
-await loadPosts();if(profile?.is_admin)await loadPending();}
-async function loadPosts(){const box=$("posts");const r=await db.from("posts").select("id,author_id,image_url,caption,created_at,profiles(username,display_name)").eq("status","published").order("created_at",{ascending:false}).limit(50);
-if(r.error){box.innerHTML='<div class="status bad">Não foi possível carregar o feed: '+r.error.message+'</div>';return;}
-if(!r.data?.length){box.innerHTML='<div class="status">Ainda não tem publicação. Seja o primeiro a movimentar a resenha!</div>';return;}
-box.innerHTML="";r.data.forEach(p=>{const el=document.createElement("article");el.className="post";const name=p.profiles?.display_name||p.profiles?.username||"Membro VASCO";const date=new Date(p.created_at).toLocaleString("pt-BR");el.innerHTML=`<div class="post-head"><div><div class="post-name"></div><div class="post-date">${date}</div></div></div><img loading="lazy"><p class="caption"></p><div class="actions"><button class="secondary likeBtn">♥ Curtir</button><span class="muted likeCount"></span></div><div class="comments"></div>`;el.querySelector(".post-name").textContent=name;el.querySelector("img").src=p.image_url;el.querySelector("img").alt="Foto publicada na comunidade";el.querySelector(".caption").textContent=p.caption||"";const likeBtn=el.querySelector(".likeBtn");likeBtn.onclick=()=>likePost(p.id);if(!session)likeBtn.disabled=true;loadLikes(p.id,el.querySelector(".likeCount"));box.appendChild(el);});}
-async function loadLikes(postId,node){const r=await db.from("likes").select("id",{count:"exact",head:true}).eq("post_id",postId);node.textContent=(r.count??0)+" curtidas";}
-async function likePost(postId){if(!session)return message("Entre na sua conta para curtir.",true);const old=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",session.user.id).maybeSingle();let r;if(old.data)r=await db.from("likes").delete().eq("id",old.data.id);else r=await db.from("likes").insert({post_id:postId,user_id:session.user.id});if(r.error)message(r.error.message,true);else loadPosts();}
-$("postForm").addEventListener("submit",async e=>{e.preventDefault();if(!session||profile?.approval_status!=="approved")return message("Sua conta precisa estar aprovada para publicar.",true);const file=$("photo").files[0];if(!file)return;const btn=$("publishBtn");btn.disabled=true;btn.textContent="Enviando...";
-const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=session.user.id+"/"+crypto.randomUUID()+"."+ext;
-let up=await db.storage.from("vasco-posts").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});if(up.error){message(up.error.message,true);btn.disabled=false;btn.textContent="Publicar foto";return;}
-const pub=db.storage.from("vasco-posts").getPublicUrl(path).data.publicUrl;
-const ins=await db.from("posts").insert({author_id:session.user.id,image_url:pub,caption:$("caption").value.trim(),status:"published"});
-if(ins.error)message(ins.error.message,true);else{message("Foto publicada!");$("postForm").reset();await loadPosts();}
-btn.disabled=false;btn.textContent="Publicar foto";});
-async function loadPending(){const box=$("pendingUsers");const r=await db.from("profiles").select("id,username,display_name,created_at").eq("approval_status","pending").order("created_at");if(r.error){box.textContent=r.error.message;return;}if(!r.data.length){box.textContent="Nenhuma conta aguardando aprovação.";return;}box.innerHTML="";r.data.forEach(u=>{const d=document.createElement("div");d.style.margin="12px 0";const label=document.createElement("div");label.textContent=u.display_name||u.username||u.id.slice(0,8);const b=document.createElement("button");b.textContent="Aprovar";b.onclick=async()=>{const x=await db.from("profiles").update({approval_status:"approved"}).eq("id",u.id);if(x.error)message(x.error.message,true);else{message("Conta aprovada.");loadPending();}};d.append(label,b);box.appendChild(d);});}
-if(db){db.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh();}else{ $("posts").innerHTML='<div class="status bad">O visual do VASCO já está aqui. Falta inserir a URL e a chave pública do Supabase para ativar login, feed e publicações.</div>'; }
+
+$("logoutBtn").onclick=async()=>{
+  await db.auth.signOut();
+  await refresh();
+  message("Você saiu da sua conta.");
+};
+
+async function refresh(){
+  if(!db){
+    $("posts").innerHTML='<div class="status bad">O site está montado, mas ainda falta conectar o Supabase.</div>';
+    return;
+  }
+
+  const {data}=await db.auth.getSession();
+  session=data.session;
+  profile=null;
+
+  if(session){
+    const r=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+    profile=r.data;
+  }
+
+  $("loginBtn").classList.toggle("hidden",!!session);
+  $("signupBtn").classList.toggle("hidden",!!session);
+  $("logoutBtn").classList.toggle("hidden",!session);
+
+  $("accountInfo").textContent=session?(profile?.display_name||profile?.username||session.user.email)+" • "+(profile?.approval_status||"conta"):"Você está navegando como visitante.";
+
+  const approved=profile?.approval_status==="approved";
+  $("composer").classList.toggle("hidden",!approved);
+  $("adminPanel").classList.toggle("hidden",!profile?.is_admin);
+
+  await loadPosts();
+  if(profile?.is_admin)await loadPending();
+}
+
+async function loadPosts(){
+  const box=$("posts");
+  const r=await db.from("posts").select("id,author_id,image_url,caption,created_at,profiles(username,display_name)").eq("status","published").order("created_at",{ascending:false}).limit(50);
+
+  if(r.error){
+    box.innerHTML='<div class="status bad">Não foi possível carregar o feed: '+r.error.message+'</div>';
+    return;
+  }
+
+  if(!r.data?.length){
+    box.innerHTML='<div class="status">Ainda não tem publicação. Seja o primeiro a movimentar a resenha!</div>';
+    return;
+  }
+
+  box.innerHTML="";
+  r.data.forEach(p=>{
+    const el=document.createElement("article");
+    el.className="post";
+    const name=p.profiles?.display_name||p.profiles?.username||"Membro VASCO";
+    const date=new Date(p.created_at).toLocaleString("pt-BR");
+
+    el.innerHTML=`<div class="post-head"><div><div class="post-name"></div><div class="post-date">${date}</div></div></div><img loading="lazy"><p class="caption"></p><div class="actions"><button class="secondary likeBtn">♥ Curtir</button><span class="muted likeCount"></span></div><div class="comments"></div>`;
+
+    el.querySelector(".post-name").textContent=name;
+    el.querySelector("img").src=p.image_url;
+    el.querySelector("img").alt="Foto publicada na comunidade";
+    el.querySelector(".caption").textContent=p.caption||"";
+
+    const likeBtn=el.querySelector(".likeBtn");
+    likeBtn.onclick=()=>likePost(p.id);
+    if(!session)likeBtn.disabled=true;
+
+    loadLikes(p.id,el.querySelector(".likeCount"));
+    box.appendChild(el);
+  });
+}
+
+async function loadLikes(postId,node){
+  const r=await db.from("likes").select("id",{count:"exact",head:true}).eq("post_id",postId);
+  node.textContent=(r.count??0)+" curtidas";
+}
+
+async function likePost(postId){
+  if(!session)return message("Entre na sua conta para curtir.",true);
+
+  const old=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",session.user.id).maybeSingle();
+  let r;
+
+  if(old.data)r=await db.from("likes").delete().eq("id",old.data.id);
+  else r=await db.from("likes").insert({post_id:postId,user_id:session.user.id});
+
+  if(r.error)message(r.error.message,true);
+  else loadPosts();
+}
+
+$("postForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if(!session||profile?.approval_status!=="approved")return message("Sua conta precisa estar aprovada para publicar.",true);
+
+  const file=$("photo").files[0];
+  if(!file)return;
+
+  const btn=$("publishBtn");
+  btn.disabled=true;
+  btn.textContent="Enviando...";
+
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=session.user.id+"/"+crypto.randomUUID()+"."+ext;
+
+  let up=await db.storage.from("vasco-posts").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
+
+  if(up.error){
+    message(up.error.message,true);
+    btn.disabled=false;
+    btn.textContent="Publicar foto";
+    return;
+  }
+
+  const pub=db.storage.from("vasco-posts").getPublicUrl(path).data.publicUrl;
+  const ins=await db.from("posts").insert({
+    author_id:session.user.id,
+    image_url:pub,
+    caption:$("caption").value.trim(),
+    status:"published"
+  });
+
+  if(ins.error)message(ins.error.message,true);
+  else{
+    message("Foto publicada!");
+    $("postForm").reset();
+    await loadPosts();
+  }
+
+  btn.disabled=false;
+  btn.textContent="Publicar foto";
+});
+
+async function loadPending(){
+  const box=$("pendingUsers");
+  const r=await db.from("profiles").select("id,username,display_name,created_at").eq("approval_status","pending").order("created_at");
+
+  if(r.error){
+    box.textContent=r.error.message;
+    return;
+  }
+
+  if(!r.data.length){
+    box.textContent="Nenhuma conta aguardando aprovação.";
+    return;
+  }
+
+  box.innerHTML="";
+  r.data.forEach(u=>{
+    const d=document.createElement("div");
+    d.style.margin="12px 0";
+
+    const label=document.createElement("div");
+    label.textContent=u.display_name||u.username||u.id.slice(0,8);
+
+    const b=document.createElement("button");
+    b.textContent="Aprovar";
+    b.onclick=async()=>{
+      const x=await db.from("profiles").update({approval_status:"approved"}).eq("id",u.id);
+      if(x.error)message(x.error.message,true);
+      else{
+        message("Conta aprovada.");
+        loadPending();
+      }
+    };
+
+    d.append(label,b);
+    box.appendChild(d);
+  });
+}
+
+if(db){
+  db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+  refresh();
+}else{
+  $("posts").innerHTML='<div class="status bad">O visual do VASCO já está aqui. Falta inserir a URL e a chave pública do Supabase para ativar login, feed e publicações.</div>';
+}
 </script>
-</body></html>
+</body>
+</html>
