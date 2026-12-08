@@ -41,7 +41,13 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 <div id="notice" class="status hidden"></div>
 <section id="authPanel" class="panel hidden">
 <h2 id="authTitle">Entrar no VASCO</h2><p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
-<form id="authForm"><label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com"><label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"><button id="authSubmit" type="submit">Entrar</button></form>
+<form id="authForm"><div id="displayNameWrap" class="hidden">
+  <label class="muted">Nome</label>
+  <input id="displayName" type="text" maxlength="40" placeholder="Seu nome">
+  
+  <label class="muted">Nome de usuário (@)</label>
+  <input id="username" type="text" maxlength="20" placeholder="seuusuario">
+</div><label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com"><label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"><button id="authSubmit" type="submit">Entrar</button></form>
 <p class="muted" id="authSwitch">Ainda não tem conta? Use “Criar conta” no topo.</p>
 </section>
 <div class="grid">
