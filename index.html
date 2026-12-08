@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#101010">
 <title>VASCO — A resenha não tem limites</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#101010;--panel:#191919;--line:#303030;--text:#f5f5f5;--muted:#aaa;--red:#bd3b42;--blue:#456a9b;--green:#52805d;--gold:#b99a52;--purple:#79628f;--lime:#c7ff3d}
 *{box-sizing:border-box}
@@ -20,6 +21,7 @@ textarea{min-height:85px;resize:vertical}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
 label{display:block}
+
 .theme-background{position:absolute;inset:0 0 auto;width:100%;height:300vh;min-height:2200px;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 8% 9%,#8e183c38,transparent 25%),radial-gradient(ellipse at 92% 35%,#174e9b38,transparent 28%),radial-gradient(ellipse at 8% 75%,#176b4835,transparent 26%),radial-gradient(ellipse at 85% 90%,#76532e28,transparent 25%),linear-gradient(180deg,#1b1019 0%,#101522 38%,#101c17 70%,#201319 100%)}
 .theme-zone{position:absolute;left:0;width:100%;height:100vh;min-height:720px;overflow:hidden;opacity:.4}
 .hero-zone{top:0}.football-zone{top:100vh}.comic-zone{top:200vh}
@@ -27,6 +29,7 @@ label{display:block}
 .theme-watermark{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-12deg);font-size:clamp(75px,17vw,190px);font-weight:1000;letter-spacing:-8px;color:#ffffff08;white-space:nowrap}
 .comic-burst{position:absolute;font-weight:1000;font-style:italic;font-size:clamp(25px,5vw,58px);color:#d8b95d;-webkit-text-stroke:1px #513a32;text-shadow:4px 4px #5e262a,7px 7px #000;transform:rotate(-12deg);opacity:.45}
 .burst-one{left:18%;top:38%}.burst-two{right:17%;top:72%;transform:rotate(12deg)}
+
 .hero,.panel,.side,.post{position:relative;isolation:isolate;overflow:visible}
 .hero-copy{position:relative;z-index:2;max-width:72%}
 .hero-illustration{position:absolute;z-index:3;width:clamp(145px,24vw,255px);height:auto;right:-14px;bottom:-17px;filter:drop-shadow(0 13px 12px #000b);pointer-events:none}
@@ -35,11 +38,13 @@ label{display:block}
 .box-hero.right{right:-43px;top:50%;transform:translateY(-50%) rotate(8deg)}
 .panel-art,.side-art-drawing,.composer-art{position:absolute;width:75px;height:95px;right:-43px;top:50%;transform:translateY(-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 8px 7px #000b)}
 .composer-art{width:85px;height:105px}
+
 .post-frame{position:relative;margin:18px 0 12px;width:100%;min-width:0}
 .post-frame>img{display:block;position:relative;z-index:1;width:100%;height:auto;max-height:620px;min-height:180px;object-fit:contain;background:#080808;border-radius:12px;border:1px solid #343434}
 .post-corner{position:absolute;z-index:2;width:clamp(75px,13vw,115px);height:auto;pointer-events:none;filter:drop-shadow(0 7px 7px #000c)}
 .post-corner.left{left:-22px;top:-28px;transform:rotate(-13deg)}
 .post-corner.right{right:-22px;bottom:-24px;transform:rotate(13deg)}
+
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101010ed;backdrop-filter:blur(12px);z-index:5}
 .nav{max-width:1050px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-weight:1000;font-size:30px;letter-spacing:-2px}.logo span{color:var(--red)}
@@ -64,12 +69,16 @@ h2{font-size:20px;margin:0 0 14px}
 .status.good{border:1px solid #557322}.status.bad{border:1px solid #8d3832}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:#101010bb}
-.post{border-left:2px solid #6b4245}#composer{border-top:2px solid #687d55}#authPanel{border-top:2px solid #4c6281}
+.post{border-left:2px solid #6b4245}
+#composer{border-top:2px solid #687d55}
+#authPanel{border-top:2px solid #4c6281}
+
 .avatar{width:44px;height:44px;min-width:44px;border-radius:50%;object-fit:cover;background:#303030;border:2px solid #555;display:block}
 .avatar-placeholder{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:var(--lime)}
 .avatarButton{padding:0;background:none;border-radius:50%;flex-shrink:0}
 .author-link{border:0;background:none;color:#fff;padding:0;font:inherit;font-weight:900;text-align:left;cursor:pointer}
 .author-link:hover{color:var(--lime)}
+
 .profile-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .profile-avatar{width:100px;height:100px;min-width:100px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);background:#303030}
 .profile-username{color:var(--muted);margin-top:5px}
@@ -77,20 +86,46 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
 .profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .profile-actions button{flex:0 0 auto}
 #profileView,#editProfilePanel{margin-bottom:22px}
+
+/* COMENTÁRIOS */
+.comments-area{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.comments-title{font-size:15px;font-weight:900;margin-bottom:12px}
+.comment-item{display:flex;gap:9px;align-items:flex-start;margin:13px 0}
+.comment-item .avatar{width:34px;height:34px;min-width:34px}
+.comment-content{flex:1;min-width:0;background:#222;border-radius:10px;padding:9px 11px}
+.comment-author{font-size:13px;font-weight:900;overflow-wrap:anywhere}
+.comment-text{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;line-height:1.45}
+.comment-date{font-size:11px;color:var(--muted);margin-top:5px}
+.delete-comment{background:transparent;color:#ff7777;border:0;padding:4px 7px;font-size:11px;flex:0 0 auto}
+.comment-form{display:flex;gap:8px;align-items:flex-start;margin-top:12px}
+.comment-form textarea{min-height:42px;height:42px;margin:0;flex:1;font-size:13px}
+.comment-form button{padding:10px 12px;flex:0 0 auto}
+.comment-empty{font-size:13px;color:var(--muted);margin:8px 0}
+
 @media(max-width:760px){
-.grid{grid-template-columns:1fr}.hero{padding:24px}.hero h1{letter-spacing:-2px}
-.nav{align-items:flex-start}.logo{font-size:26px}
+.grid{grid-template-columns:1fr}
+.hero{padding:24px}
+.hero h1{letter-spacing:-2px}
+.nav{align-items:flex-start}
+.logo{font-size:26px}
 .hero-copy{max-width:100%;padding-right:65px}
 .hero-illustration{width:130px;right:-5px;bottom:-12px}
-.box-hero{width:55px;height:72px}.box-hero.left{left:-18px}.box-hero.right{right:-18px}
+.box-hero{width:55px;height:72px}
+.box-hero.left{left:-18px}
+.box-hero.right{right:-18px}
 .panel-art,.side-art-drawing{width:58px;height:75px;right:-18px}
 .composer-art{width:65px;height:82px;right:-18px}
-.post-corner{width:76px}.post-corner.left{left:-12px;top:-17px}.post-corner.right{right:-12px;bottom:-15px}
+.post-corner{width:76px}
+.post-corner.left{left:-12px;top:-17px}
+.post-corner.right{right:-12px;bottom:-15px}
 .theme-label{letter-spacing:2px}
 .profile-avatar{width:78px;height:78px;min-width:78px}
+.comment-form{gap:6px}
+.comment-form button{padding:10px}
 }
 </style>
 </head>
+
 <body>
 <div class="theme-background" aria-hidden="true">
 <div class="theme-zone hero-zone"><small class="theme-label">UNIVERSO DOS HERÓIS</small><span class="theme-watermark">HEROES</span><span class="comic-burst burst-one">POW!</span></div>
@@ -99,66 +134,218 @@ footer{position:relative;z-index:1;text-align:center;color:#aaa;padding:35px 10p
 </div>
 
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
-<symbol id="spider-man" viewBox="0 0 220 260"><path d="M35 252Q25 186 54 133L82 112 143 112 174 145Q194 201 184 252Z" fill="#c91f2b" stroke="#111" stroke-width="8"/><path d="M65 125L110 157 155 124 174 154 145 184 110 169 75 185 45 153Z" fill="#173c83" stroke="#111" stroke-width="8"/><path d="M110 16Q155 16 166 66L155 112 110 145 65 112 54 66Q65 16 110 16Z" fill="#d92732" stroke="#111" stroke-width="9"/><path d="M110 19L110 139M59 65L159 113M161 65L59 113M73 32L147 125M147 32L73 125" stroke="#76151e" stroke-width="3" fill="none"/><path d="M72 66Q85 43 104 67L99 94Q79 101 72 66Z M148 66Q135 43 116 67L121 94Q141 101 148 66Z" fill="#fff" stroke="#111" stroke-width="6"/><path d="M75 180L39 221M145 180L181 221" stroke="#c91f2b" stroke-width="24" stroke-linecap="round"/></symbol>
-<symbol id="hulk" viewBox="0 0 220 260"><path d="M36 253Q18 182 47 128L77 106 146 106 178 132Q200 198 184 253Z" fill="#27883e" stroke="#101010" stroke-width="9"/><path d="M48 134L15 176 38 207 76 177M171 133L205 174 183 207 147 177" fill="#27883e" stroke="#101010" stroke-width="12"/><path d="M67 21Q110 -1 153 23L164 69 149 118 110 145 70 118 55 69Z" fill="#43b64f" stroke="#101010" stroke-width="9"/><path d="M60 38L79 9 91 32 110 4 127 32 149 10 162 42" fill="#262626" stroke="#101010" stroke-width="7"/><path d="M73 67L100 73M120 73L147 67" stroke="#111" stroke-width="10" stroke-linecap="round"/><path d="M83 91Q109 113 139 89" fill="none" stroke="#111" stroke-width="9"/><path d="M77 183L69 235 103 251 112 191M145 183L154 235 119 251 108 191" fill="#512c75" stroke="#111" stroke-width="8"/></symbol>
-<symbol id="iron-man" viewBox="0 0 220 260"><path d="M38 252Q26 185 50 131L76 109 145 109 171 133Q195 197 182 252Z" fill="#b52c25" stroke="#171717" stroke-width="9"/><path d="M77 119L110 154 143 119 165 152 145 183 110 170 75 183 54 152Z" fill="#d2a63d" stroke="#171717" stroke-width="8"/><path d="M110 16L151 32 166 73 147 117 110 139 73 117 54 73 69 32Z" fill="#c52b25" stroke="#171717" stroke-width="9"/><path d="M110 22L135 39 146 75 129 108 110 121 91 108 74 75 85 39Z" fill="#d4a33a" stroke="#171717" stroke-width="5"/><path d="M72 65L98 70 95 82 75 80Z M148 65L122 70 125 82 145 80Z" fill="#8ceaff" stroke="#171717" stroke-width="4"/><path d="M94 151L110 138 126 151 121 175 99 175Z" fill="#8ceaff" stroke="#f4e3a0" stroke-width="5"/></symbol>
-<symbol id="captain-america" viewBox="0 0 220 260"><path d="M37 252Q27 180 54 131L80 111 143 111 170 135Q192 196 181 252Z" fill="#244a83" stroke="#111" stroke-width="9"/><path d="M110 16Q158 16 164 63L153 111 110 139 67 111 56 63Q64 16 110 16Z" fill="#244a83" stroke="#111" stroke-width="9"/><path d="M63 52L110 17 157 52 151 89 110 116 69 89Z" fill="#c9c9c9" stroke="#111" stroke-width="6"/><path d="M84 66L103 72M117 72L136 66" stroke="#111" stroke-width="7"/><path d="M110 23L119 43 141 44 125 59 130 81 110 69 90 81 95 59 79 44 101 43Z" fill="#e6e6e6"/><circle cx="34" cy="209" r="28" fill="#c9c9c9" stroke="#111" stroke-width="7"/><circle cx="34" cy="209" r="17" fill="#b52c35"/><circle cx="34" cy="209" r="7" fill="#244a83"/></symbol>
-<symbol id="thor" viewBox="0 0 220 260"><path d="M38 253Q24 184 52 132L80 109 145 109 173 135Q194 196 183 253Z" fill="#394b76" stroke="#111" stroke-width="9"/><path d="M69 21Q110 5 151 23L164 71 148 118 110 140 72 118 56 71Z" fill="#e6b78c" stroke="#111" stroke-width="8"/><path d="M59 49Q62 9 110 8Q158 9 162 49L147 43 129 20 110 43 91 20 73 43Z" fill="#9b6940" stroke="#111" stroke-width="6"/><path d="M77 71L100 75M120 75L143 71" stroke="#222" stroke-width="8"/><path d="M94 97Q110 105 127 97" fill="none" stroke="#743c31" stroke-width="5"/><path d="M70 119L110 151 150 119 175 154 145 183 110 168 75 183 45 154Z" fill="#7c3035" stroke="#111" stroke-width="8"/></symbol>
-<symbol id="black-panther" viewBox="0 0 220 260"><path d="M37 253Q24 185 53 130L80 109 143 109 171 134Q194 198 182 253Z" fill="#22252d" stroke="#08090c" stroke-width="9"/><path d="M65 57L45 12 91 30 110 17 130 30 175 12 155 57 151 103 110 139 69 103Z" fill="#262b36" stroke="#090a0d" stroke-width="9"/><path d="M57 43L83 54 92 74 71 69Z M163 43L137 54 128 74 149 69Z" fill="#b5c8d7" stroke="#111" stroke-width="5"/><path d="M77 88L100 94M120 94L143 88" stroke="#b6c4d4" stroke-width="6"/><path d="M110 104L100 116 110 123 120 116Z" fill="#08090c"/><path d="M79 126L110 151 141 126 164 154 142 183 110 169 78 183 56 154Z" fill="#303643" stroke="#090a0d" stroke-width="8"/></symbol>
-<symbol id="wolverine" viewBox="0 0 220 260"><path d="M38 252Q26 184 53 132L79 110 144 110 170 135Q193 196 182 252Z" fill="#263a66" stroke="#111" stroke-width="9"/><path d="M58 48L34 5 88 27 110 10 132 27 186 5 162 48 151 102 110 135 69 102Z" fill="#d4a92f" stroke="#111" stroke-width="9"/><path d="M67 55L94 69 89 87 67 77Z M153 55L126 69 131 87 153 77Z" fill="#f5f5f5" stroke="#111" stroke-width="5"/><path d="M75 96L99 99M121 99L145 96" stroke="#111" stroke-width="8"/><path d="M74 124L110 153 146 124 174 155 144 185 110 171 76 185 46 155Z" fill="#d5aa31" stroke="#111" stroke-width="8"/></symbol>
-<symbol id="deadpool" viewBox="0 0 220 260"><path d="M38 252Q25 185 53 132L80 111 143 111 171 135Q193 197 182 252Z" fill="#8e2028" stroke="#111" stroke-width="9"/><path d="M110 15Q158 15 165 62L153 111 110 140 67 111 55 62Q63 15 110 15Z" fill="#b92b32" stroke="#111" stroke-width="9"/><path d="M109 17L110 137" stroke="#171717" stroke-width="8"/><path d="M64 47Q81 30 101 55L94 88Q73 92 64 47Z M156 47Q139 30 119 55L126 88Q147 92 156 47Z" fill="#171717" stroke="#111" stroke-width="5"/><path d="M75 122L110 153 140 122 167 154 143 184 110 170 77 184 53 154Z" fill="#20242b" stroke="#111" stroke-width="8"/></symbol>
+
+<symbol id="spider-man" viewBox="0 0 220 260">
+<path d="M35 252Q25 186 54 133L82 112 143 112 174 145Q194 201 184 252Z" fill="#c91f2b" stroke="#111" stroke-width="8"/>
+<path d="M65 125L110 157 155 124 174 154 145 184 110 169 75 185 45 153Z" fill="#173c83" stroke="#111" stroke-width="8"/>
+<path d="M110 16Q155 16 166 66L155 112 110 145 65 112 54 66Q65 16 110 16Z" fill="#d92732" stroke="#111" stroke-width="9"/>
+<path d="M110 19L110 139M59 65L159 113M161 65L59 113M73 32L147 125M147 32L73 125" stroke="#76151e" stroke-width="3" fill="none"/>
+<path d="M72 66Q85 43 104 67L99 94Q79 101 72 66Z M148 66Q135 43 116 67L121 94Q141 101 148 66Z" fill="#fff" stroke="#111" stroke-width="6"/>
+<path d="M75 180L39 221M145 180L181 221" stroke="#c91f2b" stroke-width="24" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="hulk" viewBox="0 0 220 260">
+<path d="M36 253Q18 182 47 128L77 106 146 106 178 132Q200 198 184 253Z" fill="#27883e" stroke="#101010" stroke-width="9"/>
+<path d="M48 134L15 176 38 207 76 177M171 133L205 174 183 207 147 177" fill="#27883e" stroke="#101010" stroke-width="12"/>
+<path d="M67 21Q110 -1 153 23L164 69 149 118 110 145 70 118 55 69Z" fill="#43b64f" stroke="#101010" stroke-width="9"/>
+<path d="M60 38L79 9 91 32 110 4 127 32 149 10 162 42" fill="#262626" stroke="#101010" stroke-width="7"/>
+<path d="M73 67L100 73M120 73L147 67" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+<path d="M83 91Q109 113 139 89" fill="none" stroke="#111" stroke-width="9"/>
+<path d="M77 183L69 235 103 251 112 191M145 183L154 235 119 251 108 191" fill="#512c75" stroke="#111" stroke-width="8"/>
+</symbol>
+
+<symbol id="iron-man" viewBox="0 0 220 260">
+<path d="M38 252Q26 185 50 131L76 109 145 109 171 133Q195 197 182 252Z" fill="#b52c25" stroke="#171717" stroke-width="9"/>
+<path d="M77 119L110 154 143 119 165 152 145 183 110 170 75 183 54 152Z" fill="#d2a63d" stroke="#171717" stroke-width="8"/>
+<path d="M110 16L151 32 166 73 147 117 110 139 73 117 54 73 69 32Z" fill="#c52b25" stroke="#171717" stroke-width="9"/>
+<path d="M110 22L135 39 146 75 129 108 110 121 91 108 74 75 85 39Z" fill="#d4a33a" stroke="#171717" stroke-width="5"/>
+<path d="M72 65L98 70 95 82 75 80Z M148 65L122 70 125 82 145 80Z" fill="#8ceaff" stroke="#171717" stroke-width="4"/>
+<path d="M94 151L110 138 126 151 121 175 99 175Z" fill="#8ceaff" stroke="#f4e3a0" stroke-width="5"/>
+</symbol>
+
+<symbol id="captain-america" viewBox="0 0 220 260">
+<path d="M37 252Q27 180 54 131L80 111 143 111 170 135Q192 196 181 252Z" fill="#244a83" stroke="#111" stroke-width="9"/>
+<path d="M110 16Q158 16 164 63L153 111 110 139 67 111 56 63Q64 16 110 16Z" fill="#244a83" stroke="#111" stroke-width="9"/>
+<path d="M63 52L110 17 157 52 151 89 110 116 69 89Z" fill="#c9c9c9" stroke="#111" stroke-width="6"/>
+<path d="M84 66L103 72M117 72L136 66" stroke="#111" stroke-width="7"/>
+<path d="M110 23L119 43 141 44 125 59 130 81 110 69 90 81 95 59 79 44 101 43Z" fill="#e6e6e6"/>
+<circle cx="34" cy="209" r="28" fill="#c9c9c9" stroke="#111" stroke-width="7"/>
+<circle cx="34" cy="209" r="17" fill="#b52c35"/>
+<circle cx="34" cy="209" r="7" fill="#244a83"/>
+</symbol>
+
+<symbol id="thor" viewBox="0 0 220 260">
+<path d="M38 253Q24 184 52 132L80 109 145 109 173 135Q194 196 183 253Z" fill="#394b76" stroke="#111" stroke-width="9"/>
+<path d="M69 21Q110 5 151 23L164 71 148 118 110 140 72 118 56 71Z" fill="#e6b78c" stroke="#111" stroke-width="8"/>
+<path d="M59 49Q62 9 110 8Q158 9 162 49L147 43 129 20 110 43 91 20 73 43Z" fill="#9b6940" stroke="#111" stroke-width="6"/>
+<path d="M77 71L100 75M120 75L143 71" stroke="#222" stroke-width="8"/>
+<path d="M94 97Q110 105 127 97" fill="none" stroke="#743c31" stroke-width="5"/>
+<path d="M70 119L110 151 150 119 175 154 145 183 110 168 75 183 45 154Z" fill="#7c3035" stroke="#111" stroke-width="8"/>
+</symbol>
+
+<symbol id="black-panther" viewBox="0 0 220 260">
+<path d="M37 253Q24 185 53 130L80 109 143 109 171 134Q194 198 182 253Z" fill="#22252d" stroke="#08090c" stroke-width="9"/>
+<path d="M65 57L45 12 91 30 110 17 130 30 175 12 155 57 151 103 110 139 69 103Z" fill="#262b36" stroke="#090a0d" stroke-width="9"/>
+<path d="M57 43L83 54 92 74 71 69Z M163 43L137 54 128 74 149 69Z" fill="#b5c8d7" stroke="#111" stroke-width="5"/>
+<path d="M77 88L100 94M120 94L143 88" stroke="#b6c4d4" stroke-width="6"/>
+<path d="M110 104L100 116 110 123 120 116Z" fill="#08090c"/>
+<path d="M79 126L110 151 141 126 164 154 142 183 110 169 78 183 56 154Z" fill="#303643" stroke="#090a0d" stroke-width="8"/>
+</symbol>
+
+<symbol id="wolverine" viewBox="0 0 220 260">
+<path d="M38 252Q26 184 53 132L79 110 144 110 170 135Q193 196 182 252Z" fill="#263a66" stroke="#111" stroke-width="9"/>
+<path d="M58 48L34 5 88 27 110 10 132 27 186 5 162 48 151 102 110 135 69 102Z" fill="#d4a92f" stroke="#111" stroke-width="9"/>
+<path d="M67 55L94 69 89 87 67 77Z M153 55L126 69 131 87 153 77Z" fill="#f5f5f5" stroke="#111" stroke-width="5"/>
+<path d="M75 96L99 99M121 99L145 96" stroke="#111" stroke-width="8"/>
+<path d="M74 124L110 153 146 124 174 155 144 185 110 171 76 185 46 155Z" fill="#d5aa31" stroke="#111" stroke-width="8"/>
+</symbol>
+
+<symbol id="deadpool" viewBox="0 0 220 260">
+<path d="M38 252Q25 185 53 132L80 111 143 111 171 135Q193 197 182 252Z" fill="#8e2028" stroke="#111" stroke-width="9"/>
+<path d="M110 15Q158 15 165 62L153 111 110 140 67 111 55 62Q63 15 110 15Z" fill="#b92b32" stroke="#111" stroke-width="9"/>
+<path d="M109 17L110 137" stroke="#171717" stroke-width="8"/>
+<path d="M64 47Q81 30 101 55L94 88Q73 92 64 47Z M156 47Q139 30 119 55L126 88Q147 92 156 47Z" fill="#171717" stroke="#111" stroke-width="5"/>
+<path d="M75 122L110 153 140 122 167 154 143 184 110 170 77 184 53 154Z" fill="#20242b" stroke="#111" stroke-width="8"/>
+</symbol>
 </svg>
 
-<header><div class="nav"><div class="logo">VAS<span>CO</span></div><nav><button class="secondary" id="feedBtn">Feed</button><button class="secondary hidden" id="myProfileBtn">Meu perfil</button><button class="secondary" id="loginBtn">Entrar</button><button id="signupBtn">Criar conta</button><button class="secondary hidden" id="logoutBtn">Sair</button></nav></div></header>
+<header>
+<div class="nav">
+<div class="logo">VAS<span>CO</span></div>
+<nav>
+<button class="secondary" id="feedBtn">Feed</button>
+<button class="secondary hidden" id="myProfileBtn">Meu perfil</button>
+<button class="secondary" id="loginBtn">Entrar</button>
+<button id="signupBtn">Criar conta</button>
+<button class="secondary hidden" id="logoutBtn">Sair</button>
+</nav>
+</div>
+</header>
 
 <main>
-<section class="hero"><div class="hero-copy"><div class="kicker">FOTOS • RESENHA • AMIZADE</div><h1>A RESENHA<br><span>NÃO TEM</span><br>LIMITES.</h1><p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p></div><svg class="hero-illustration" viewBox="0 0 220 260" aria-hidden="true"><use href="#iron-man"/></svg></section>
+<section class="hero">
+<div class="hero-copy">
+<div class="kicker">FOTOS • RESENHA • AMIZADE</div>
+<h1>A RESENHA<br><span>NÃO TEM</span><br>LIMITES.</h1>
+<p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p>
+</div>
+<svg class="hero-illustration" viewBox="0 0 220 260" aria-hidden="true"><use href="#iron-man"/></svg>
+</section>
+
 <div id="notice" class="status hidden"></div>
 
 <section id="authPanel" class="panel hidden">
-<svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg><svg class="panel-art" viewBox="0 0 220 260"><use href="#spider-man"/></svg>
-<h2 id="authTitle">Entrar no VASCO</h2><p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg>
+<svg class="panel-art" viewBox="0 0 220 260"><use href="#spider-man"/></svg>
+<h2 id="authTitle">Entrar no VASCO</h2>
+<p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
 <form id="authForm">
-<div id="displayNameWrap" class="hidden"><label class="muted">Nome</label><input id="displayName" type="text" maxlength="40" placeholder="Seu nome"><label class="muted">Nome de usuário (@)</label><input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username"></div>
-<label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
-<label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
-<button id="authSubmit" type="submit">Entrar</button></form>
+<div id="displayNameWrap" class="hidden">
+<label class="muted">Nome</label>
+<input id="displayName" type="text" maxlength="40" placeholder="Seu nome">
+<label class="muted">Nome de usuário (@)</label>
+<input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username">
+</div>
+<label class="muted">E-mail</label>
+<input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+<label class="muted">Senha</label>
+<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+<button id="authSubmit" type="submit">Entrar</button>
+</form>
 <p class="muted" id="authSwitch">Ainda não tem conta? Use “Criar conta” no topo.</p>
 </section>
 
 <section id="editProfilePanel" class="panel hidden">
-<h2>Editar meu perfil</h2><p class="muted">Atualize suas informações e sua foto.</p>
+<h2>Editar meu perfil</h2>
+<p class="muted">Atualize suas informações e sua foto.</p>
 <form id="editProfileForm">
-<label class="muted">Nome de exibição</label><input id="editDisplayName" maxlength="40" required placeholder="Seu nome">
-<label class="muted">Nome de usuário (@)</label><input id="editUsername" maxlength="20" required placeholder="seuusuario">
-<label class="muted">Foto de perfil</label><input id="editAvatar" type="file" accept="image/*">
+<label class="muted">Nome de exibição</label>
+<input id="editDisplayName" maxlength="40" required placeholder="Seu nome">
+<label class="muted">Nome de usuário (@)</label>
+<input id="editUsername" maxlength="20" required placeholder="seuusuario">
+<label class="muted">Foto de perfil</label>
+<input id="editAvatar" type="file" accept="image/*">
 <p class="muted">Se não escolher uma nova foto, sua foto atual será mantida.</p>
-<div class="row"><button type="submit" id="saveProfileBtn">Salvar alterações</button><button type="button" class="secondary" id="cancelEditBtn">Cancelar</button></div>
-</form></section>
+<div class="row">
+<button type="submit" id="saveProfileBtn">Salvar alterações</button>
+<button type="button" class="secondary" id="cancelEditBtn">Cancelar</button>
+</div>
+</form>
+</section>
 
 <section id="profileView" class="panel hidden">
-<div class="profile-header"><img id="viewAvatar" class="profile-avatar" alt="Foto de perfil"><div><h2 id="viewDisplayName">Perfil</h2><div id="viewUsername" class="profile-username"></div><div id="viewStats" class="profile-stats"></div><div class="profile-actions"><button id="profileEditBtn" class="hidden">Editar perfil</button><button id="profileBackBtn" class="secondary">Voltar ao feed</button></div></div></div>
-<hr><h2>Publicações</h2><div id="profilePosts"></div>
+<div class="profile-header">
+<img id="viewAvatar" class="profile-avatar" alt="Foto de perfil">
+<div>
+<h2 id="viewDisplayName">Perfil</h2>
+<div id="viewUsername" class="profile-username"></div>
+<div id="viewStats" class="profile-stats"></div>
+<div class="profile-actions">
+<button id="profileEditBtn" class="hidden">Editar perfil</button>
+<button id="profileBackBtn" class="secondary">Voltar ao feed</button>
+</div>
+</div>
+</div>
+<hr>
+<h2>Publicações</h2>
+<div id="profilePosts"></div>
 </section>
 
 <div class="grid" id="mainGrid">
 <section>
 <section id="composer" class="panel hidden">
-<svg class="box-hero left" viewBox="0 0 220 260"><use href="#captain-america"/></svg><svg class="composer-art" viewBox="0 0 220 260"><use href="#hulk"/></svg>
-<h2>Solta a publicação 📸</h2><p class="muted">Compartilhe uma foto com a comunidade.</p>
-<form id="postForm"><input id="photo" type="file" accept="image/*" required><textarea id="caption" maxlength="500" placeholder="Escreva uma legenda..."></textarea><button type="submit" id="publishBtn">Publicar foto</button></form>
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#captain-america"/></svg>
+<svg class="composer-art" viewBox="0 0 220 260"><use href="#hulk"/></svg>
+<h2>Solta a publicação 📸</h2>
+<p class="muted">Compartilhe uma foto com a comunidade.</p>
+<form id="postForm">
+<input id="photo" type="file" accept="image/*" required>
+<textarea id="caption" maxlength="500" placeholder="Escreva uma legenda..."></textarea>
+<button type="submit" id="publishBtn">Publicar foto</button>
+</form>
 </section>
-<section id="feed"><h2>Últimas publicações</h2><div id="posts"><div class="status">Carregando publicações...</div></div></section>
+
+<section id="feed">
+<h2>Últimas publicações</h2>
+<div id="posts"><div class="status">Carregando publicações...</div></div>
+</section>
 </section>
 
 <aside>
-<div class="side"><svg class="box-hero left" viewBox="0 0 220 260"><use href="#thor"/></svg><svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#black-panther"/></svg><h2>Bem-vindo ao VASCO</h2><p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p><hr><div id="accountInfo" class="muted">Você está navegando como visitante.</div></div>
-<div id="adminPanel" class="side hidden"><svg class="box-hero left" viewBox="0 0 220 260"><use href="#deadpool"/></svg><svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#iron-man"/></svg><h2>Administração</h2><p class="muted">Contas aguardando aprovação.</p><div id="pendingUsers" class="muted">Carregando...</div></div>
-<div class="side"><svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg><svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#captain-america"/></svg><h2>O combinado é esse</h2><p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p></div>
-<div class="side"><svg class="box-hero left" viewBox="0 0 220 260"><use href="#spider-man"/></svg><svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#thor"/></svg><h2>Resenha de outro nível</h2><p class="muted">Cada publicação conta uma história. Faça parte dela.</p></div>
+<div class="side">
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#thor"/></svg>
+<svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#black-panther"/></svg>
+<h2>Bem-vindo ao VASCO</h2>
+<p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p>
+<hr>
+<div id="accountInfo" class="muted">Você está navegando como visitante.</div>
+</div>
+
+<div id="adminPanel" class="side hidden">
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#deadpool"/></svg>
+<svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#iron-man"/></svg>
+<h2>Administração</h2>
+<p class="muted">Contas aguardando aprovação.</p>
+<div id="pendingUsers" class="muted">Carregando...</div>
+</div>
+
+<div class="side">
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#wolverine"/></svg>
+<svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#captain-america"/></svg>
+<h2>O combinado é esse</h2>
+<p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p>
+</div>
+
+<div class="side">
+<svg class="box-hero left" viewBox="0 0 220 260"><use href="#spider-man"/></svg>
+<svg class="side-art-drawing" viewBox="0 0 220 260"><use href="#thor"/></svg>
+<h2>Resenha de outro nível</h2>
+<p class="muted">Cada publicação conta uma história. Faça parte dela.</p>
+</div>
 </aside>
 </div>
 </main>
+
 <footer>VASCO • A RESENHA NÃO TEM LIMITES.</footer>
 
 <script>
@@ -170,218 +357,664 @@ const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
 let session=null,profile=null,signupMode=false,currentProfileUserId=null;
 const $=id=>document.getElementById(id);
 
-function message(msg,bad=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","bad","good");$("notice").classList.add(bad?"bad":"good")}
-function clearMessage(){$("notice").classList.add("hidden")}
-function avatarMarkup(url,name){
- if(url)return `<img class="avatar" src="${escapeAttr(url)}" alt="Foto de perfil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex"> <span class="avatar avatar-placeholder" style="display:none">${escapeHTML((name||"V").trim().charAt(0).toUpperCase())}</span>`;
- return `<div class="avatar avatar-placeholder">${escapeHTML((name||"V").trim().charAt(0).toUpperCase())}</div>`;
+function message(msg,bad=false){
+ $("notice").textContent=msg;
+ $("notice").classList.remove("hidden","bad","good");
+ $("notice").classList.add(bad?"bad":"good");
 }
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function clearMessage(){$("notice").classList.add("hidden")}
+
+function avatarMarkup(url,name){
+ const initial=escapeHTML((name||"V").trim().charAt(0).toUpperCase());
+ if(url){
+  return `<img class="avatar" src="${escapeAttr(url)}" alt="Foto de perfil">`;
+ }
+ return `<div class="avatar avatar-placeholder">${initial}</div>`;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function escapeAttr(value){return escapeHTML(value)}
 
 function authBox(signup){
- signupMode=signup;$("authPanel").classList.remove("hidden");
+ signupMode=signup;
+ $("authPanel").classList.remove("hidden");
  $("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";
  $("authIntro").textContent=signup?"Crie sua conta para participar da comunidade.":"Acesse sua conta para participar da comunidade.";
- $("authSubmit").textContent=signup?"Criar conta":"Entrar";$("password").autocomplete=signup?"new-password":"current-password";
- $("displayNameWrap").classList.toggle("hidden",!signup);$("displayName").required=signup;$("username").required=signup;
- clearMessage();window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
+ $("authSubmit").textContent=signup?"Criar conta":"Entrar";
+ $("password").autocomplete=signup?"new-password":"current-password";
+ $("displayNameWrap").classList.toggle("hidden",!signup);
+ $("displayName").required=signup;
+ $("username").required=signup;
+ clearMessage();
+ window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
 }
+
 function showFeed(){
- currentProfileUserId=null;$("profileView").classList.add("hidden");$("editProfilePanel").classList.add("hidden");
- $("mainGrid").classList.remove("hidden");$("authPanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});
+ currentProfileUserId=null;
+ $("profileView").classList.add("hidden");
+ $("editProfilePanel").classList.add("hidden");
+ $("mainGrid").classList.remove("hidden");
+ $("authPanel").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-$("loginBtn").onclick=()=>authBox(false);$("signupBtn").onclick=()=>authBox(true);$("feedBtn").onclick=showFeed;
+
+$("loginBtn").onclick=()=>authBox(false);
+$("signupBtn").onclick=()=>authBox(true);
+$("feedBtn").onclick=showFeed;
 $("myProfileBtn").onclick=()=>{if(profile)openProfile(session.user.id)};
 $("profileBackBtn").onclick=showFeed;
-$("cancelEditBtn").onclick=()=>{$("editProfilePanel").classList.add("hidden");if(currentProfileUserId)openProfile(currentProfileUserId);else $("mainGrid").classList.remove("hidden")};
+
+$("cancelEditBtn").onclick=()=>{
+ $("editProfilePanel").classList.add("hidden");
+ if(currentProfileUserId)openProfile(currentProfileUserId);
+ else $("mainGrid").classList.remove("hidden");
+};
 
 $("authForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!db)return message("Não foi possível conectar ao Supabase.",true);
- const email=$("email").value.trim(),password=$("password").value;let result;
+ e.preventDefault();
+ if(!db)return message("Não foi possível conectar ao Supabase.",true);
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ let result;
+
  if(signupMode){
-  const displayName=$("displayName").value.trim(),username=$("username").value.trim().replace(/^@/,"").toLowerCase();
+  const displayName=$("displayName").value.trim();
+  const username=$("username").value.trim().replace(/^@/,"").toLowerCase();
+
   if(!displayName)return message("Digite seu nome.",true);
   if(!/^[a-z0-9_]{3,20}$/.test(username))return message("O nome de usuário deve ter de 3 a 20 caracteres, usando apenas letras, números e underline.",true);
-  $("authSubmit").disabled=true;$("authSubmit").textContent="Criando conta...";
-  result=await db.auth.signUp({email,password,options:{data:{display_name:displayName,username:username}}});
+
+  $("authSubmit").disabled=true;
+  $("authSubmit").textContent="Criando conta...";
+
+  result=await db.auth.signUp({
+   email,
+   password,
+   options:{data:{display_name:displayName,username:username}}
+  });
  }else{
-  $("authSubmit").disabled=true;$("authSubmit").textContent="Entrando...";
+  $("authSubmit").disabled=true;
+  $("authSubmit").textContent="Entrando...";
   result=await db.auth.signInWithPassword({email,password});
  }
- $("authSubmit").disabled=false;$("authSubmit").textContent=signupMode?"Criar conta":"Entrar";
+
+ $("authSubmit").disabled=false;
+ $("authSubmit").textContent=signupMode?"Criar conta":"Entrar";
+
  if(result.error)return message(result.error.message,true);
- if(signupMode){message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada.");$("authForm").reset();$("authPanel").classList.add("hidden")}
- else{message("Login realizado. Bem-vindo!");await refresh()}
+
+ if(signupMode){
+  if(result.data.session){
+   message("Conta criada! Bem-vindo ao VASCO.");
+   $("authForm").reset();
+   await refresh();
+  }else{
+   message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada.");
+   $("authForm").reset();
+   $("authPanel").classList.add("hidden");
+  }
+ }else{
+  message("Login realizado. Bem-vindo!");
+  await refresh();
+ }
 });
 
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();showFeed();await refresh();message("Você saiu da sua conta.")};
+$("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();
+ showFeed();
+ await refresh();
+ message("Você saiu da sua conta.");
+};
 
 async function refresh(){
- if(!db){$("posts").innerHTML='<div class="status bad">Não foi possível conectar ao Supabase.</div>';return}
- const {data,error}=await db.auth.getSession();if(error){message(error.message,true);return}
- session=data.session;profile=null;
- if(session){const r=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();if(r.error)console.error("Erro ao carregar perfil:",r.error.message);profile=r.data}
- $("loginBtn").classList.toggle("hidden",!!session);$("signupBtn").classList.toggle("hidden",!!session);
- $("logoutBtn").classList.toggle("hidden",!session);$("myProfileBtn").classList.toggle("hidden",!session);
- $("accountInfo").textContent=session?(profile?.display_name||profile?.username||session.user.email)+" • conta ativa":"Você está navegando como visitante.";
- $("composer").classList.toggle("hidden",!session);$("adminPanel").classList.toggle("hidden",!profile?.is_admin);
- await loadPosts();if(profile?.is_admin)await loadPending();
+ if(!db){
+  $("posts").innerHTML='<div class="status bad">Não foi possível conectar ao Supabase.</div>';
+  return;
+ }
+
+ const {data,error}=await db.auth.getSession();
+ if(error){message(error.message,true);return}
+
+ session=data.session;
+ profile=null;
+
+ if(session){
+  const r=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+  if(r.error)console.error("Erro ao carregar perfil:",r.error.message);
+  profile=r.data;
+ }
+
+ $("loginBtn").classList.toggle("hidden",!!session);
+ $("signupBtn").classList.toggle("hidden",!!session);
+ $("logoutBtn").classList.toggle("hidden",!session);
+ $("myProfileBtn").classList.toggle("hidden",!session);
+
+ $("accountInfo").textContent=session
+  ?(profile?.display_name||profile?.username||session.user.email)+" • conta ativa"
+  :"Você está navegando como visitante.";
+
+ $("composer").classList.toggle("hidden",!session);
+ $("adminPanel").classList.toggle("hidden",!profile?.is_admin);
+
+ await loadPosts();
+
+ if(profile?.is_admin)await loadPending();
 }
 
 async function loadPosts(userId=null,target="posts"){
- const box=$(target);box.innerHTML='<div class="status">Carregando publicações...</div>';
- let query=db.from("posts").select("id,author_id,image_url,caption,created_at,profiles(username,display_name,avatar_url)").eq("status","published").order("created_at",{ascending:false}).limit(50);
+ const box=$(target);
+ box.innerHTML='<div class="status">Carregando publicações...</div>';
+
+ let query=db.from("posts")
+  .select("id,author_id,image_url,caption,created_at,profiles(username,display_name,avatar_url)")
+  .eq("status","published")
+  .order("created_at",{ascending:false})
+  .limit(50);
+
  if(userId)query=query.eq("author_id",userId);
+
  const r=await query;
- if(r.error){box.innerHTML='<div class="status bad">Não foi possível carregar as publicações: '+escapeHTML(r.error.message)+'</div>';return}
- if(!r.data?.length){box.innerHTML='<div class="status">Ainda não tem publicação por aqui.</div>';return}
+
+ if(r.error){
+  box.innerHTML='<div class="status bad">Não foi possível carregar as publicações: '+escapeHTML(r.error.message)+'</div>';
+  return;
+ }
+
+ if(!r.data?.length){
+  box.innerHTML='<div class="status">Ainda não tem publicação por aqui.</div>';
+  return;
+ }
+
  renderPosts(r.data,box);
 }
 
 function renderPosts(posts,box){
  box.innerHTML="";
  const characters=["spider-man","thor","hulk","black-panther","wolverine","deadpool","captain-america","iron-man"];
+
  posts.forEach((p,i)=>{
-  const el=document.createElement("article");el.className="post";
+  const el=document.createElement("article");
+  el.className="post";
+
   const relation=Array.isArray(p.profiles)?p.profiles[0]:p.profiles;
   const isOwnPost=!!session&&p.author_id===session.user.id;
   const author=isOwnPost&&profile?profile:relation;
+
   const name=author?.display_name||author?.username||"Membro VASCO";
   const username=author?.username||"";
   const avatar=author?.avatar_url||"";
   const date=new Date(p.created_at).toLocaleString("pt-BR");
-  const left=characters[(i*2)%characters.length],right=characters[(i*2+1)%characters.length];
+  const left=characters[(i*2)%characters.length];
+  const right=characters[(i*2+1)%characters.length];
 
   el.innerHTML=`
    <div class="post-head">
     <div class="post-author">
      <button class="avatarButton" aria-label="Abrir perfil">${avatarMarkup(avatar,name)}</button>
-     <div><button class="author-link"></button><div class="post-date"></div></div>
+     <div>
+      <button class="author-link"></button>
+      <div class="post-date"></div>
+     </div>
     </div>
    </div>
+
    <div class="post-frame">
     <svg class="post-corner left" viewBox="0 0 220 260" aria-hidden="true"><use href="#${left}"/></svg>
     <img class="post-image" loading="lazy" alt="Foto da publicação">
     <svg class="post-corner right" viewBox="0 0 220 260" aria-hidden="true"><use href="#${right}"/></svg>
    </div>
+
    <p class="caption"></p>
-   <div class="actions"><button class="secondary likeBtn">♥ Curtir</button><span class="muted likeCount"></span></div>
+
+   <div class="actions">
+    <button class="secondary likeBtn">♥ Curtir</button>
+    <span class="muted likeCount"></span>
+   </div>
+
+   <div class="comments-area">
+    <div class="comments-title">💬 Comentários</div>
+    <div class="comments-list">
+     <div class="comment-empty">Carregando comentários...</div>
+    </div>
+    <form class="comment-form">
+     <textarea maxlength="500" placeholder="Escreva um comentário..." required></textarea>
+     <button type="submit">Enviar</button>
+    </form>
+   </div>
   `;
 
   el.querySelector(".author-link").textContent=name+(username?"  @"+username:"");
   el.querySelector(".post-date").textContent=date;
 
-  // CORREÇÃO: seleciona exclusivamente a imagem grande da publicação.
   const postImage=el.querySelector(".post-frame > img.post-image");
+
   if(p.image_url){
    postImage.src=p.image_url;
-   postImage.onerror=()=>{postImage.alt="Não foi possível carregar esta foto";postImage.style.minHeight="180px";postImage.style.objectFit="contain"};
+   postImage.onerror=()=>{
+    postImage.alt="Não foi possível carregar esta foto";
+    postImage.style.minHeight="180px";
+    postImage.style.objectFit="contain";
+   };
   }else{
    postImage.alt="Endereço da foto não encontrado";
   }
 
   el.querySelector(".caption").textContent=p.caption||"";
+
   el.querySelector(".author-link").onclick=()=>openProfile(p.author_id);
   el.querySelector(".avatarButton").onclick=()=>openProfile(p.author_id);
-  const likeBtn=el.querySelector(".likeBtn");likeBtn.onclick=()=>likePost(p.id);
+
+  const likeBtn=el.querySelector(".likeBtn");
+  likeBtn.onclick=()=>likePost(p.id);
   if(!session)likeBtn.disabled=true;
-  box.appendChild(el);loadLikes(p.id,el.querySelector(".likeCount"));
+
+  box.appendChild(el);
+
+  loadLikes(p.id,el.querySelector(".likeCount"));
+  loadComments(p.id,el.querySelector(".comments-area"));
  });
 }
 
 async function openProfile(userId){
- currentProfileUserId=userId;$("mainGrid").classList.add("hidden");$("authPanel").classList.add("hidden");
- $("editProfilePanel").classList.add("hidden");$("profileView").classList.remove("hidden");
- $("viewDisplayName").textContent="Carregando perfil...";$("viewUsername").textContent="";$("viewStats").textContent="";
+ currentProfileUserId=userId;
+ $("mainGrid").classList.add("hidden");
+ $("authPanel").classList.add("hidden");
+ $("editProfilePanel").classList.add("hidden");
+ $("profileView").classList.remove("hidden");
+
+ $("viewDisplayName").textContent="Carregando perfil...";
+ $("viewUsername").textContent="";
+ $("viewStats").textContent="";
  $("profilePosts").innerHTML='<div class="status">Carregando publicações...</div>';
+
  $("profileEditBtn").classList.toggle("hidden",!session||session.user.id!==userId);
- const r=await db.from("profiles").select("id,username,display_name,avatar_url").eq("id",userId).maybeSingle();
- if(r.error||!r.data){$("viewDisplayName").textContent="Perfil não encontrado";$("profilePosts").innerHTML='<div class="status bad">Não foi possível carregar este perfil.</div>';return}
- const p=r.data;$("viewDisplayName").textContent=p.display_name||p.username||"Membro VASCO";
+
+ const r=await db.from("profiles")
+  .select("id,username,display_name,avatar_url")
+  .eq("id",userId)
+  .maybeSingle();
+
+ if(r.error||!r.data){
+  $("viewDisplayName").textContent="Perfil não encontrado";
+  $("profilePosts").innerHTML='<div class="status bad">Não foi possível carregar este perfil.</div>';
+  return;
+ }
+
+ const p=r.data;
+
+ $("viewDisplayName").textContent=p.display_name||p.username||"Membro VASCO";
  $("viewUsername").textContent=p.username?"@"+p.username:"";
- $("viewAvatar").src=p.avatar_url||"";$("viewAvatar").onerror=()=>{$("viewAvatar").removeAttribute("src")};
- const count=await db.from("posts").select("id",{count:"exact",head:true}).eq("author_id",userId).eq("status","published");
+ $("viewAvatar").src=p.avatar_url||"";
+ $("viewAvatar").onerror=()=>{$("viewAvatar").removeAttribute("src")};
+
+ const count=await db.from("posts")
+  .select("id",{count:"exact",head:true})
+  .eq("author_id",userId)
+  .eq("status","published");
+
  $("viewStats").textContent=(count.count??0)+" publicações";
+
  $("profileEditBtn").classList.toggle("hidden",!session||session.user.id!==userId);
- $("profileEditBtn").onclick=()=>openEditProfile();await loadPosts(userId,"profilePosts");
+ $("profileEditBtn").onclick=()=>openEditProfile();
+
+ await loadPosts(userId,"profilePosts");
+
  window.scrollTo({top:$("profileView").offsetTop-80,behavior:"smooth"});
 }
 
 function openEditProfile(){
  if(!session||!profile)return message("Entre na sua conta para editar seu perfil.",true);
- $("mainGrid").classList.add("hidden");$("profileView").classList.add("hidden");$("editProfilePanel").classList.remove("hidden");
- $("editDisplayName").value=profile.display_name||"";$("editUsername").value=profile.username||"";$("editAvatar").value="";
+
+ $("mainGrid").classList.add("hidden");
+ $("profileView").classList.add("hidden");
+ $("editProfilePanel").classList.remove("hidden");
+
+ $("editDisplayName").value=profile.display_name||"";
+ $("editUsername").value=profile.username||"";
+ $("editAvatar").value="";
+
  window.scrollTo({top:$("editProfilePanel").offsetTop-80,behavior:"smooth"});
 }
 
 $("editProfileForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!session||!profile)return message("Entre na sua conta novamente.",true);
- const displayName=$("editDisplayName").value.trim(),username=$("editUsername").value.trim().replace(/^@/,"").toLowerCase(),file=$("editAvatar").files[0];
+ e.preventDefault();
+
+ if(!session||!profile)return message("Entre na sua conta novamente.",true);
+
+ const displayName=$("editDisplayName").value.trim();
+ const username=$("editUsername").value.trim().replace(/^@/,"").toLowerCase();
+ const file=$("editAvatar").files[0];
+
  if(!displayName)return message("Digite seu nome de exibição.",true);
- if(!/^[a-z0-9_]{3,20}$/.test(username))return message("O @ deve ter de 3 a 20 caracteres, usando letras minúsculas, números e underline.",true);
- const btn=$("saveProfileBtn");btn.disabled=true;btn.textContent="Salvando...";
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+  return message("O @ deve ter de 3 a 20 caracteres, usando letras minúsculas, números e underline.",true);
+ }
+
+ const btn=$("saveProfileBtn");
+ btn.disabled=true;
+ btn.textContent="Salvando...";
+
  let avatarUrl=profile.avatar_url||null;
+
  if(file){
-  if(!file.type.startsWith("image/")){btn.disabled=false;btn.textContent="Salvar alterações";return message("Escolha um arquivo de imagem.",true)}
+  if(!file.type.startsWith("image/")){
+   btn.disabled=false;
+   btn.textContent="Salvar alterações";
+   return message("Escolha um arquivo de imagem.",true);
+  }
+
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
   const path=session.user.id+"/"+crypto.randomUUID()+"."+ext;
-  const upload=await db.storage.from("vasco-avatars").upload(path,file,{upsert:false,contentType:file.type});
-  if(upload.error){btn.disabled=false;btn.textContent="Salvar alterações";return message("Erro ao enviar foto: "+upload.error.message,true)}
+
+  const upload=await db.storage.from("vasco-avatars").upload(path,file,{
+   upsert:false,
+   contentType:file.type
+  });
+
+  if(upload.error){
+   btn.disabled=false;
+   btn.textContent="Salvar alterações";
+   return message("Erro ao enviar foto: "+upload.error.message,true);
+  }
+
   avatarUrl=db.storage.from("vasco-avatars").getPublicUrl(path).data.publicUrl;
  }
- const update=await db.from("profiles").update({display_name:displayName,username:username,avatar_url:avatarUrl}).eq("id",session.user.id);
- btn.disabled=false;btn.textContent="Salvar alterações";
- if(update.error){if(update.error.code==="23505")return message("Esse nome de usuário já está sendo usado. Escolha outro.",true);return message("Não foi possível atualizar o perfil: "+update.error.message,true)}
- const fresh=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+
+ const update=await db.from("profiles")
+  .update({display_name:displayName,username:username,avatar_url:avatarUrl})
+  .eq("id",session.user.id);
+
+ btn.disabled=false;
+ btn.textContent="Salvar alterações";
+
+ if(update.error){
+  if(update.error.code==="23505")return message("Esse nome de usuário já está sendo usado. Escolha outro.",true);
+  return message("Não foi possível atualizar o perfil: "+update.error.message,true);
+ }
+
+ const fresh=await db.from("profiles")
+  .select("*")
+  .eq("id",session.user.id)
+  .maybeSingle();
+
  if(fresh.error)return message(fresh.error.message,true);
- profile=fresh.data;message("Perfil atualizado com sucesso!");$("editProfilePanel").classList.add("hidden");
- await refresh();if(currentProfileUserId===session.user.id)await openProfile(session.user.id);else showFeed();
+
+ profile=fresh.data;
+ message("Perfil atualizado com sucesso!");
+ $("editProfilePanel").classList.add("hidden");
+
+ await refresh();
+
+ if(currentProfileUserId===session.user.id)await openProfile(session.user.id);
+ else showFeed();
 });
 
+/* CURTIDAS */
 async function loadLikes(postId,node){
- const r=await db.from("likes").select("id",{count:"exact",head:true}).eq("post_id",postId);
+ const r=await db.from("likes")
+  .select("id",{count:"exact",head:true})
+  .eq("post_id",postId);
+
  if(!r.error)node.textContent=(r.count??0)+" curtidas";
 }
+
 async function likePost(postId){
  if(!session)return message("Entre na sua conta para curtir.",true);
- const old=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",session.user.id).maybeSingle();
- let r;if(old.data)r=await db.from("likes").delete().eq("id",old.data.id);
+
+ const old=await db.from("likes")
+  .select("id")
+  .eq("post_id",postId)
+  .eq("user_id",session.user.id)
+  .maybeSingle();
+
+ let r;
+
+ if(old.data)r=await db.from("likes").delete().eq("id",old.data.id);
  else r=await db.from("likes").insert({post_id:postId,user_id:session.user.id});
+
  if(r.error)message(r.error.message,true);
- else if(currentProfileUserId)await loadPosts(currentProfileUserId,"profilePosts");else await loadPosts();
+ else if(currentProfileUserId)await loadPosts(currentProfileUserId,"profilePosts");
+ else await loadPosts();
 }
 
+/* COMENTÁRIOS */
+async function loadComments(postId,area){
+ const list=area.querySelector(".comments-list");
+
+ const result=await db.from("comments")
+  .select("id,user_id,content,created_at")
+  .eq("post_id",postId)
+  .order("created_at",{ascending:true});
+
+ if(result.error){
+  list.innerHTML='<div class="comment-empty">Erro ao carregar comentários: '+escapeHTML(result.error.message)+'</div>';
+  return;
+ }
+
+ if(!result.data.length){
+  list.innerHTML='<div class="comment-empty">Ainda não há comentários. Comece a resenha!</div>';
+ }else{
+  const ids=[...new Set(result.data.map(c=>c.user_id))];
+  const profilesResult=await db.from("profiles")
+   .select("id,username,display_name,avatar_url,is_admin")
+   .in("id",ids);
+
+  if(profilesResult.error){
+   console.error("Erro ao carregar autores dos comentários:",profilesResult.error.message);
+  }
+
+  const profileMap={};
+
+  (profilesResult.data||[]).forEach(p=>{
+   profileMap[p.id]=p;
+  });
+
+  list.innerHTML="";
+
+  result.data.forEach(c=>{
+   const author=c.user_id===session?.user?.id&&profile
+    ?profile
+    :profileMap[c.user_id];
+
+   const name=author?.display_name||author?.username||"Membro VASCO";
+   const username=author?.username||"";
+   const date=new Date(c.created_at).toLocaleString("pt-BR");
+
+   const canDelete=!!session&&(
+    c.user_id===session.user.id||profile?.is_admin===true
+   );
+
+   const item=document.createElement("div");
+   item.className="comment-item";
+
+   item.innerHTML=`
+    ${avatarMarkup(author?.avatar_url,name)}
+    <div class="comment-content">
+     <div class="comment-author">${escapeHTML(name)}${username?" @"+escapeHTML(username):""}</div>
+     <div class="comment-text">${escapeHTML(c.content)}</div>
+     <div class="comment-date">${escapeHTML(date)}</div>
+    </div>
+    ${canDelete?'<button type="button" class="delete-comment">Excluir</button>':""}
+   `;
+
+   const deleteBtn=item.querySelector(".delete-comment");
+
+   if(deleteBtn){
+    deleteBtn.onclick=()=>deleteComment(c.id,postId,area);
+   }
+
+   list.appendChild(item);
+  });
+ }
+
+ const form=area.querySelector(".comment-form");
+ const textarea=form.querySelector("textarea");
+ const button=form.querySelector("button");
+
+ if(!session){
+  textarea.placeholder="Entre na sua conta para comentar.";
+  textarea.disabled=true;
+  button.disabled=true;
+ }else{
+  textarea.placeholder="Escreva um comentário...";
+  textarea.disabled=false;
+  button.disabled=false;
+
+  form.onsubmit=async e=>{
+   e.preventDefault();
+
+   const content=textarea.value.trim();
+   if(!content)return;
+
+   button.disabled=true;
+   button.textContent="Enviando...";
+
+   const inserted=await db.from("comments").insert({
+    post_id:postId,
+    user_id:session.user.id,
+    content:content
+   });
+
+   button.disabled=false;
+   button.textContent="Enviar";
+
+   if(inserted.error){
+    message("Erro ao comentar: "+inserted.error.message,true);
+    return;
+   }
+
+   textarea.value="";
+   message("Comentário publicado! ❤️");
+   await loadComments(postId,area);
+  };
+ }
+}
+
+async function deleteComment(commentId,postId,area){
+ if(!session)return;
+
+ if(!confirm("Deseja realmente excluir este comentário?"))return;
+
+ const result=await db.from("comments")
+  .delete()
+  .eq("id",commentId);
+
+ if(result.error){
+  message("Não foi possível excluir: "+result.error.message,true);
+  return;
+ }
+
+ message("Comentário excluído!");
+ await loadComments(postId,area);
+}
+
+/* PUBLICAÇÕES */
 $("postForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!session)return message("Entre na sua conta para publicar.",true);
- const file=$("photo").files[0];if(!file)return;
- const btn=$("publishBtn");btn.disabled=true;btn.textContent="Enviando...";
+ e.preventDefault();
+
+ if(!session)return message("Entre na sua conta para publicar.",true);
+
+ const file=$("photo").files[0];
+ if(!file)return;
+
+ const btn=$("publishBtn");
+ btn.disabled=true;
+ btn.textContent="Enviando...";
+
  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
  const path=session.user.id+"/"+crypto.randomUUID()+"."+ext;
- const up=await db.storage.from("vasco-posts").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
- if(up.error){message(up.error.message,true);btn.disabled=false;btn.textContent="Publicar foto";return}
+
+ const up=await db.storage.from("vasco-posts").upload(path,file,{
+  upsert:false,
+  contentType:file.type||"image/jpeg"
+ });
+
+ if(up.error){
+  message(up.error.message,true);
+  btn.disabled=false;
+  btn.textContent="Publicar foto";
+  return;
+ }
+
  const pub=db.storage.from("vasco-posts").getPublicUrl(path).data.publicUrl;
- const ins=await db.from("posts").insert({author_id:session.user.id,image_url:pub,caption:$("caption").value.trim(),status:"published"});
- if(ins.error)message(ins.error.message,true);else{message("Foto publicada!");$("postForm").reset();await loadPosts()}
- btn.disabled=false;btn.textContent="Publicar foto";
+
+ const ins=await db.from("posts").insert({
+  author_id:session.user.id,
+  image_url:pub,
+  caption:$("caption").value.trim(),
+  status:"published"
+ });
+
+ if(ins.error){
+  message(ins.error.message,true);
+ }else{
+  message("Foto publicada!");
+  $("postForm").reset();
+  await loadPosts();
+ }
+
+ btn.disabled=false;
+ btn.textContent="Publicar foto";
 });
 
+/* ADMINISTRAÇÃO */
 async function loadPending(){
  const box=$("pendingUsers");
- const r=await db.from("profiles").select("id,username,display_name,created_at").eq("approval_status","pending").order("created_at");
- if(r.error){box.textContent=r.error.message;return}
- if(!r.data.length){box.textContent="Nenhuma conta aguardando aprovação.";return}
+
+ const r=await db.from("profiles")
+  .select("id,username,display_name,created_at")
+  .eq("approval_status","pending")
+  .order("created_at");
+
+ if(r.error){
+  box.textContent=r.error.message;
+  return;
+ }
+
+ if(!r.data.length){
+  box.textContent="Nenhuma conta aguardando aprovação.";
+  return;
+ }
+
  box.innerHTML="";
+
  r.data.forEach(u=>{
-  const d=document.createElement("div");d.style.margin="12px 0";
-  const label=document.createElement("div");label.textContent=u.display_name||u.username||u.id.slice(0,8);
-  const b=document.createElement("button");b.textContent="Aprovar";
-  b.onclick=async()=>{const x=await db.from("profiles").update({approval_status:"approved"}).eq("id",u.id);if(x.error)message(x.error.message,true);else{message("Conta aprovada.");loadPending()}};
-  d.append(label,b);box.appendChild(d);
+  const d=document.createElement("div");
+  d.style.margin="12px 0";
+
+  const label=document.createElement("div");
+  label.textContent=u.display_name||u.username||u.id.slice(0,8);
+
+  const b=document.createElement("button");
+  b.textContent="Aprovar";
+
+  b.onclick=async()=>{
+   const x=await db.from("profiles")
+    .update({approval_status:"approved"})
+    .eq("id",u.id);
+
+   if(x.error)message(x.error.message,true);
+   else{
+    message("Conta aprovada.");
+    loadPending();
+   }
+  };
+
+  d.append(label,b);
+  box.appendChild(d);
  });
 }
-if(db){db.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh()}
-else $("posts").innerHTML='<div class="status bad">Falta configurar a conexão com o Supabase.</div>';
+
+if(db){
+ db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+ refresh();
+}else{
+ $("posts").innerHTML='<div class="status bad">Falta configurar a conexão com o Supabase.</div>';
+}
 </script>
 </body>
 </html>
