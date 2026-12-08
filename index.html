@@ -69,7 +69,17 @@ let session = null, profile = null, signupMode = false;
 const $ = id => document.getElementById(id);
 function message(msg, bad=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","bad","good");$("notice").classList.add(bad?"bad":"good");}
 function clearMessage(){$("notice").classList.add("hidden");}
-function authBox(signup){signupMode=signup;$("authPanel").classList.remove("hidden");$("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";$("authIntro").textContent=signup?"Crie seu acesso. Depois, sua conta passará por aprovação para publicar.":"Acesse sua conta para participar da comunidade.";$("authSubmit").textContent=signup?"Criar conta":"Entrar";$("password").autocomplete=signup?"new-password":"current-password";window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});}
+function authBox(signup){
+  signupMode=signup;
+  $("authPanel").classList.remove("hidden");
+  $("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";
+  $("authIntro").textContent=signup
+    ?"Crie seu acesso e participe da comunidade."
+    :"Acesse sua conta para participar da comunidade.";
+  $("authSubmit").textContent=signup?"Criar conta":"Entrar";
+$("password").autocomplete=signup?"new-password":"current-password";
+  window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
+}
 $("loginBtn").onclick=()=>authBox(false);$("signupBtn").onclick=()=>authBox(true);$("feedBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return message("Falta configurar a conexão com o Supabase no arquivo index.html.",true);const email=$("email").value.trim(),password=$("password").value;let result;
 if(signupMode) result=await db.auth.signUp({email,password});
