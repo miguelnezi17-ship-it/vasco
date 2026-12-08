@@ -75,7 +75,23 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)retu
 if(signupMode) result=await db.auth.signUp({email,password});
 else result=await db.auth.signInWithPassword({email,password});
 if(result.error)return message(result.error.message,true);
-if(signupMode){message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada. Depois entre na conta.");$("authPanel").classList.add("hidden");}
+<form id="authForm">
+  <div id="displayNameWrap" class="hidden">
+    <label class="muted">Seu nome</label>
+    <input id="displayName" type="text" maxlength="40"
+      placeholder="Como quer aparecer no VASCO">
+  </div>
+
+  <label class="muted">E-mail</label>
+  <input id="email" type="email" autocomplete="email"
+    required placeholder="seu@email.com">
+
+  <label class="muted">Senha</label>
+  <input id="password" type="password" autocomplete="current-password"
+    required minlength="6" placeholder="Mínimo de 6 caracteres">
+
+  <button id="authSubmit" type="submit">Entrar</button>
+</form>
 else{message("Login realizado. Bem-vindo!");await refresh();}
 });
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();await refresh();message("Você saiu da sua conta.");};
