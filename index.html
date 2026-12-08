@@ -77,7 +77,7 @@ else result=await db.auth.signInWithPassword({email,password});
 if(result.error)return message(result.error.message,true);
 <form id="authForm">
   <div id="displayNameWrap" class="hidden">
-    <label class="muted">Seu nome</label>
+    <label class="muted">Nome de exibição</label>
     <input id="displayName" type="text" maxlength="40"
       placeholder="Como quer aparecer no VASCO">
   </div>
