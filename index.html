@@ -61,47 +61,21 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 </main>
 <footer>VASCO • A RESENHA NÃO TEM LIMITES.</footer>
 <script>
-const SUPABASE_URL = "https://pahitffndsbhcyomluge.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_WsI71JaCiSeeqv7Wc4TeAg_HLNjI3zy";
+const SUPABASE_URL = "COLE_AQUI_A_URL_DO_SEU_PROJETO";
+const SUPABASE_ANON_KEY = "COLE_AQUI_A_CHAVE_ANON_PUBLIC";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null, profile = null, signupMode = false;
 const $ = id => document.getElementById(id);
 function message(msg, bad=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","bad","good");$("notice").classList.add(bad?"bad":"good");}
 function clearMessage(){$("notice").classList.add("hidden");}
-function authBox(signup){
-  signupMode=signup;
-  $("authPanel").classList.remove("hidden");
-  $("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";
-  $("authIntro").textContent=signup
-    ?"Crie seu acesso e participe da comunidade."
-    :"Acesse sua conta para participar da comunidade.";
-  $("authSubmit").textContent=signup?"Criar conta":"Entrar";
-$("password").autocomplete=signup?"new-password":"current-password";
-  window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
-}
+function authBox(signup){signupMode=signup;$("authPanel").classList.remove("hidden");$("authTitle").textContent=signup?"Criar conta no VASCO":"Entrar no VASCO";$("authIntro").textContent=signup?"Crie seu acesso. Depois, sua conta passará por aprovação para publicar.":"Acesse sua conta para participar da comunidade.";$("authSubmit").textContent=signup?"Criar conta":"Entrar";$("password").autocomplete=signup?"new-password":"current-password";window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});}
 $("loginBtn").onclick=()=>authBox(false);$("signupBtn").onclick=()=>authBox(true);$("feedBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return message("Falta configurar a conexão com o Supabase no arquivo index.html.",true);const email=$("email").value.trim(),password=$("password").value;let result;
 if(signupMode) result=await db.auth.signUp({email,password});
 else result=await db.auth.signInWithPassword({email,password});
 if(result.error)return message(result.error.message,true);
-<form id="authForm">
-  <div id="displayNameWrap" class="hidden">
-    <label class="muted">Nome de exibição</label>
-    <input id="displayName" type="text" maxlength="40"
-      placeholder="Como quer aparecer no VASCO">
-  </div>
-
-  <label class="muted">E-mail</label>
-  <input id="email" type="email" autocomplete="email"
-    required placeholder="seu@email.com">
-
-  <label class="muted">Senha</label>
-  <input id="password" type="password" autocomplete="current-password"
-    required minlength="6" placeholder="Mínimo de 6 caracteres">
-
-  <button id="authSubmit" type="submit">Entrar</button>
-</form>
+if(signupMode){message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada. Depois entre na conta.");$("authPanel").classList.add("hidden");}
 else{message("Login realizado. Bem-vindo!");await refresh();}
 });
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();await refresh();message("Você saiu da sua conta.");};
