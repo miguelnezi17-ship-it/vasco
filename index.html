@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -7,40 +8,126 @@
 <title>VASCO — A resenha não tem limites</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#101010;--panel:#191919;--line:#303030;--text:#f5f5f5;--muted:#aaa;--red:#ff3b30;--lime:#c7ff3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+:root{--bg:#101010;--panel:#191919ed;--line:#303030;--text:#f5f5f5;--muted:#aaa;--red:#ff3b30;--lime:#c7ff3d}
+*{box-sizing:border-box}
+html{background:#101010}
+body{margin:0;background:#101010;color:var(--text);font-family:Arial,Helvetica,sans-serif;position:relative;min-height:300vh}
+
+/* FUNDO TEMÁTICO DO VASCO */
+.theme-background{
+position:absolute;top:0;left:0;width:100%;height:300vh;
+overflow:hidden;pointer-events:none;z-index:0;
+background:
+radial-gradient(ellipse at 8% 8%,#7b172b55,transparent 28%),
+radial-gradient(ellipse at 90% 28%,#163f7950,transparent 30%),
+radial-gradient(ellipse at 12% 57%,#176b4050,transparent 28%),
+radial-gradient(ellipse at 90% 85%,#8b4c1750,transparent 30%),
+linear-gradient(180deg,#17101a 0%,#101522 34%,#101c17 66%,#201319 100%);
+}
+.theme-zone{position:absolute;left:0;width:100%;height:100vh;display:flex;align-items:center;justify-content:space-between;padding:25px 3%;opacity:.32}
+.theme-zone span{font-size:clamp(42px,8vw,105px);filter:drop-shadow(0 0 18px #ffffff22);transform:rotate(-12deg)}
+.theme-zone .right{transform:rotate(12deg)}
+.theme-zone small{font-size:clamp(13px,2vw,22px);font-weight:1000;letter-spacing:4px;color:#fff;opacity:.7}
+.hero-zone{top:0;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
+.football-zone{top:100vh;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
+.comic-zone{top:200vh;background:radial-gradient(ellipse at center,transparent 35%,#10101055 100%)}
+.theme-label{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,2vw,20px);font-weight:1000;letter-spacing:5px;color:#fff;opacity:.25;white-space:nowrap}
+.hero-zone .theme-label{top:12%}
+.football-zone .theme-label{top:12%}
+.comic-zone .theme-label{top:12%}
+.comic-zone span{color:#ffcf3f;text-shadow:3px 3px #e52b2b}
+
+header,main,footer{position:relative;z-index:1}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#101010ed;backdrop-filter:blur(12px);z-index:5}
 .nav{max-width:1050px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-weight:1000;font-size:30px;letter-spacing:-2px}.logo span{color:var(--red)}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--lime);color:#111}
-button.secondary{background:#292929;color:#fff;border:1px solid #3b3b3b}button.danger{background:var(--red);color:white}button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#292929;color:#fff;border:1px solid #3b3b3b}
+button.danger{background:var(--red);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1050px;margin:28px auto;padding:0 18px}
-.hero{border:1px solid #343434;border-radius:20px;padding:32px;background:radial-gradient(circle at 90% 10%,#3c1919 0,transparent 35%),linear-gradient(135deg,#202020,#111);margin-bottom:24px}
-.kicker{color:var(--lime);font-weight:900;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,8vw,72px);line-height:.92;letter-spacing:-4px;margin:15px 0}.hero h1 span{color:var(--red)}.hero p{color:#c9c9c9;max-width:520px;line-height:1.55}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}.panel,.post,.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.hero{border:1px solid #343434;border-radius:20px;padding:32px;background:radial-gradient(circle at 90% 10%,#3c1919 0,transparent 35%),linear-gradient(135deg,#202020f5,#111111f5);margin-bottom:24px;box-shadow:0 12px 40px #0005}
+.kicker{color:var(--lime);font-weight:900;letter-spacing:2px;font-size:12px}
+.hero h1{font-size:clamp(38px,8vw,72px);line-height:.92;letter-spacing:-4px;margin:15px 0}
+.hero h1 span{color:var(--red)}
+.hero p{color:#c9c9c9;max-width:520px;line-height:1.55}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+.panel,.post,.side{background:#191919f2;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 30px #0003}
+h2{font-size:20px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
 input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #414141;background:#101010;color:white;margin:7px 0 12px;font:inherit}
-textarea{min-height:85px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
-.post-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.post-name{font-weight:900}.post-date{font-size:12px;color:var(--muted)}
+textarea{min-height:85px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+.post-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.post-name{font-weight:900}
+.post-date{font-size:12px;color:var(--muted)}
 .post img{width:100%;max-height:620px;object-fit:contain;background:#080808;border-radius:12px}
-.caption{line-height:1.5;white-space:pre-wrap}.actions{display:flex;gap:8px;align-items:center;margin-top:12px}.actions button{padding:8px 12px}
-.hidden{display:none!important}.status{padding:11px 13px;border-radius:10px;background:#282828;color:#ddd;font-size:13px;margin:10px 0}
-.status.good{border:1px solid #557322}.status.bad{border:1px solid #8d3832}
+.caption{line-height:1.5;white-space:pre-wrap}
+.actions{display:flex;gap:8px;align-items:center;margin-top:12px}
+.actions button{padding:8px 12px}
+.hidden{display:none!important}
+.status{padding:11px 13px;border-radius:10px;background:#282828;color:#ddd;font-size:13px;margin:10px 0}
+.status.good{border:1px solid #557322}
+.status.bad{border:1px solid #8d3832}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:24px}.hero h1{letter-spacing:-2px}.nav{align-items:flex-start}.logo{font-size:26px}}
+footer{text-align:center;color:#aaa;padding:35px 10px;font-size:12px;background:#101010bb}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr}
+.hero{padding:24px}
+.hero h1{letter-spacing:-2px}
+.nav{align-items:flex-start}
+.logo{font-size:26px}
+.theme-zone{padding:15px 2%;opacity:.25}
+.theme-zone span{font-size:48px}
+}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">VAS<span>CO</span></div><nav>
-<button class="secondary" id="feedBtn">Feed</button><button class="secondary" id="loginBtn">Entrar</button><button id="signupBtn">Criar conta</button><button class="secondary hidden" id="logoutBtn">Sair</button>
-</nav></div></header>
+
+<!-- ELEMENTOS DECORATIVOS DO FUNDO -->
+<div class="theme-background" aria-hidden="true">
+  <div class="theme-zone hero-zone">
+    <span>🛡️</span>
+    <small class="theme-label">UNIVERSO DOS HERÓIS</small>
+    <span class="right">⚡</span>
+  </div>
+  <div class="theme-zone football-zone">
+    <span>⚽</span>
+    <small class="theme-label">PAIXÃO PELO FUTEBOL</small>
+    <span class="right">🏆</span>
+  </div>
+  <div class="theme-zone comic-zone">
+    <span>💥</span>
+    <small class="theme-label">O MUNDO DOS QUADRINHOS</small>
+    <span class="right">⭐</span>
+  </div>
+</div>
+
+<header>
+<div class="nav">
+<div class="logo">VAS<span>CO</span></div>
+<nav>
+<button class="secondary" id="feedBtn">Feed</button>
+<button class="secondary" id="loginBtn">Entrar</button>
+<button id="signupBtn">Criar conta</button>
+<button class="secondary hidden" id="logoutBtn">Sair</button>
+</nav>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="kicker">FOTOS • RESENHA • AMIZADE</div><h1>A RESENHA<br><span>NÃO TEM</span><br>LIMITES.</h1><p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p></section>
+<section class="hero">
+<div class="kicker">FOTOS • RESENHA • AMIZADE</div>
+<h1>A RESENHA<br><span>NÃO TEM</span><br>LIMITES.</h1>
+<p>Um espaço para registrar os momentos, mostrar a personalidade e manter a resenha viva. Chega mais.</p>
+</section>
+
 <div id="notice" class="status hidden"></div>
+
 <section id="authPanel" class="panel hidden">
-<h2 id="authTitle">Entrar no VASCO</h2><p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
+<h2 id="authTitle">Entrar no VASCO</h2>
+<p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
 <form id="authForm">
 <div id="displayNameWrap" class="hidden">
 <label class="muted">Nome</label>
@@ -48,28 +135,57 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 <label class="muted">Nome de usuário (@)</label>
 <input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username">
 </div>
-<label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
-<label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+<label class="muted">E-mail</label>
+<input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+<label class="muted">Senha</label>
+<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
 <button id="authSubmit" type="submit">Entrar</button>
 </form>
 <p class="muted" id="authSwitch">Ainda não tem conta? Use “Criar conta” no topo.</p>
 </section>
+
 <div class="grid">
 <section>
 <section id="composer" class="panel hidden">
-<h2>Solta a publicação 📸</h2><p class="muted">Compartilhe uma foto com a comunidade.</p>
-<form id="postForm"><input id="photo" type="file" accept="image/*" required><textarea id="caption" maxlength="500" placeholder="Escreva uma legenda..."></textarea><button type="submit" id="publishBtn">Publicar foto</button></form>
+<h2>Solta a publicação 📸</h2>
+<p class="muted">Compartilhe uma foto com a comunidade.</p>
+<form id="postForm">
+<input id="photo" type="file" accept="image/*" required>
+<textarea id="caption" maxlength="500" placeholder="Escreva uma legenda..."></textarea>
+<button type="submit" id="publishBtn">Publicar foto</button>
+</form>
 </section>
-<section id="feed"><h2>Últimas publicações</h2><div id="posts"><div class="status">Carregando publicações...</div></div></section>
+
+<section id="feed">
+<h2>Últimas publicações</h2>
+<div id="posts"><div class="status">Carregando publicações...</div></div>
 </section>
+</section>
+
 <aside>
-<div class="side"><h2>Bem-vindo ao VASCO</h2><p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p><hr><div id="accountInfo" class="muted">Você está navegando como visitante.</div></div>
-<div id="adminPanel" class="side hidden"><h2>Administração</h2><p class="muted">Contas aguardando aprovação.</p><div id="pendingUsers" class="muted">Carregando...</div></div>
-<div class="side"><h2>O combinado é esse</h2><p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p></div>
+<div class="side">
+<h2>Bem-vindo ao VASCO</h2>
+<p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p>
+<hr>
+<div id="accountInfo" class="muted">Você está navegando como visitante.</div>
+</div>
+
+<div id="adminPanel" class="side hidden">
+<h2>Administração</h2>
+<p class="muted">Contas aguardando aprovação.</p>
+<div id="pendingUsers" class="muted">Carregando...</div>
+</div>
+
+<div class="side">
+<h2>O combinado é esse</h2>
+<p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p>
+</div>
 </aside>
 </div>
 </main>
+
 <footer>VASCO • A RESENHA NÃO TEM LIMITES.</footer>
+
 <script>
 const SUPABASE_URL = "https://pahitffndsbhcyomluge.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WsI71JaCiSeeqv7Wc4TeAg_HLNjI3zy";
@@ -196,10 +312,7 @@ async function refresh(){
     ?(profile?.display_name||profile?.username||session.user.email)+" • conta ativa"
     :"Você está navegando como visitante.";
 
-  // Qualquer usuário logado pode publicar.
   $("composer").classList.toggle("hidden",!session);
-
-  // O painel administrativo continua restrito ao administrador.
   $("adminPanel").classList.toggle("hidden",!profile?.is_admin);
 
   await loadPosts();
