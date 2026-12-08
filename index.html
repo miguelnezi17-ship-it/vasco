@@ -44,11 +44,10 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 <h2 id="authTitle">Entrar no VASCO</h2><p class="muted" id="authIntro">Acesse sua conta para participar da comunidade.</p>
 <form id="authForm">
 <div id="displayNameWrap" class="hidden">
-  <label class="muted">Nome</label>
-  <input id="displayName" type="text" maxlength="40" placeholder="Seu nome">
-
-  <label class="muted">Nome de usuário (@)</label>
-  <input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username">
+<label class="muted">Nome</label>
+<input id="displayName" type="text" maxlength="40" placeholder="Seu nome">
+<label class="muted">Nome de usuário (@)</label>
+<input id="username" type="text" maxlength="20" placeholder="seuusuario" autocomplete="username">
 </div>
 <label class="muted">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
 <label class="muted">Senha</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
@@ -65,7 +64,7 @@ footer{text-align:center;color:#777;padding:35px 10px;font-size:12px}
 <section id="feed"><h2>Últimas publicações</h2><div id="posts"><div class="status">Carregando publicações...</div></div></section>
 </section>
 <aside>
-<div class="side"><h2>Bem-vindo ao VASCO</h2><p class="muted">A comunidade é aberta para visualizar. Para publicar, sua conta precisa ser aprovada pela administração.</p><hr><div id="accountInfo" class="muted">Você está navegando como visitante.</div></div>
+<div class="side"><h2>Bem-vindo ao VASCO</h2><p class="muted">A comunidade é aberta para visualizar. Entre na sua conta para publicar fotos imediatamente.</p><hr><div id="accountInfo" class="muted">Você está navegando como visitante.</div></div>
 <div id="adminPanel" class="side hidden"><h2>Administração</h2><p class="muted">Contas aguardando aprovação.</p><div id="pendingUsers" class="muted">Carregando...</div></div>
 <div class="side"><h2>O combinado é esse</h2><p class="muted">Respeito acima de tudo. Conteúdo ofensivo ou inadequado pode ser removido pela administração.</p></div>
 </aside>
@@ -77,10 +76,11 @@ const SUPABASE_URL = "https://pahitffndsbhcyomluge.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WsI71JaCiSeeqv7Wc4TeAg_HLNjI3zy";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
 let session = null, profile = null, signupMode = false;
 const $ = id => document.getElementById(id);
 
-function message(msg, bad=false){
+function message(msg,bad=false){
   $("notice").textContent=msg;
   $("notice").classList.remove("hidden","bad","good");
   $("notice").classList.add(bad?"bad":"good");
@@ -97,11 +97,9 @@ function authBox(signup){
   $("authIntro").textContent=signup?"Crie sua conta para participar da comunidade.":"Acesse sua conta para participar da comunidade.";
   $("authSubmit").textContent=signup?"Criar conta":"Entrar";
   $("password").autocomplete=signup?"new-password":"current-password";
-
   $("displayNameWrap").classList.toggle("hidden",!signup);
   $("displayName").required=signup;
   $("username").required=signup;
-
   clearMessage();
   window.scrollTo({top:$("authPanel").offsetTop-80,behavior:"smooth"});
 }
@@ -113,7 +111,7 @@ $("feedBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  if(!db)return message("Falta configurar a conexão com o Supabase no arquivo index.html.",true);
+  if(!db)return message("Não foi possível conectar ao Supabase.",true);
 
   const email=$("email").value.trim();
   const password=$("password").value;
@@ -129,7 +127,8 @@ $("authForm").addEventListener("submit",async e=>{
       return message("O nome de usuário deve ter de 3 a 20 caracteres, usando apenas letras, números e underline.",true);
     }
 
-    $("username").value=username;
+    $("authSubmit").disabled=true;
+    $("authSubmit").textContent="Criando conta...";
 
     result=await db.auth.signUp({
       email,
@@ -142,13 +141,18 @@ $("authForm").addEventListener("submit",async e=>{
       }
     });
   }else{
+    $("authSubmit").disabled=true;
+    $("authSubmit").textContent="Entrando...";
     result=await db.auth.signInWithPassword({email,password});
   }
+
+  $("authSubmit").disabled=false;
+  $("authSubmit").textContent=signupMode?"Criar conta":"Entrar";
 
   if(result.error)return message(result.error.message,true);
 
   if(signupMode){
-    message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada. Depois entre na conta.");
+    message("Cadastro enviado! Se a confirmação de e-mail estiver ativa, confira sua caixa de entrada.");
     $("authForm").reset();
     $("authPanel").classList.add("hidden");
   }else{
@@ -165,16 +169,23 @@ $("logoutBtn").onclick=async()=>{
 
 async function refresh(){
   if(!db){
-    $("posts").innerHTML='<div class="status bad">O site está montado, mas ainda falta conectar o Supabase.</div>';
+    $("posts").innerHTML='<div class="status bad">Não foi possível conectar ao Supabase.</div>';
     return;
   }
 
-  const {data}=await db.auth.getSession();
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    message(error.message,true);
+    return;
+  }
+
   session=data.session;
   profile=null;
 
   if(session){
     const r=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+    if(r.error)console.error("Erro ao carregar perfil:",r.error.message);
     profile=r.data;
   }
 
@@ -182,19 +193,30 @@ async function refresh(){
   $("signupBtn").classList.toggle("hidden",!!session);
   $("logoutBtn").classList.toggle("hidden",!session);
 
-  $("accountInfo").textContent=session?(profile?.display_name||profile?.username||session.user.email)+" • "+(profile?.approval_status||"conta"):"Você está navegando como visitante.";
+  $("accountInfo").textContent=session
+    ?(profile?.display_name||profile?.username||session.user.email)+" • conta ativa"
+    :"Você está navegando como visitante.";
 
+  // Qualquer usuário logado pode publicar.
   $("composer").classList.toggle("hidden",!session);
-  $("composer").classList.toggle("hidden",!approved);
+
+  // O painel administrativo continua restrito ao administrador.
   $("adminPanel").classList.toggle("hidden",!profile?.is_admin);
 
   await loadPosts();
+
   if(profile?.is_admin)await loadPending();
 }
 
 async function loadPosts(){
   const box=$("posts");
-  const r=await db.from("posts").select("id,author_id,image_url,caption,created_at,profiles(username,display_name)").eq("status","published").order("created_at",{ascending:false}).limit(50);
+  box.innerHTML='<div class="status">Carregando publicações...</div>';
+
+  const r=await db.from("posts")
+    .select("id,author_id,image_url,caption,created_at,profiles(username,display_name)")
+    .eq("status","published")
+    .order("created_at",{ascending:false})
+    .limit(50);
 
   if(r.error){
     box.innerHTML='<div class="status bad">Não foi possível carregar o feed: '+r.error.message+'</div>';
@@ -207,6 +229,7 @@ async function loadPosts(){
   }
 
   box.innerHTML="";
+
   r.data.forEach(p=>{
     const el=document.createElement("article");
     el.className="post";
@@ -224,27 +247,35 @@ async function loadPosts(){
     likeBtn.onclick=()=>likePost(p.id);
     if(!session)likeBtn.disabled=true;
 
-    loadLikes(p.id,el.querySelector(".likeCount"));
     box.appendChild(el);
+    loadLikes(p.id,el.querySelector(".likeCount"));
   });
 }
 
 async function loadLikes(postId,node){
-  const r=await db.from("likes").select("id",{count:"exact",head:true}).eq("post_id",postId);
-  node.textContent=(r.count??0)+" curtidas";
+  const r=await db.from("likes")
+    .select("id",{count:"exact",head:true})
+    .eq("post_id",postId);
+
+  if(!r.error)node.textContent=(r.count??0)+" curtidas";
 }
 
 async function likePost(postId){
   if(!session)return message("Entre na sua conta para curtir.",true);
 
-  const old=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",session.user.id).maybeSingle();
+  const old=await db.from("likes")
+    .select("id")
+    .eq("post_id",postId)
+    .eq("user_id",session.user.id)
+    .maybeSingle();
+
   let r;
 
   if(old.data)r=await db.from("likes").delete().eq("id",old.data.id);
   else r=await db.from("likes").insert({post_id:postId,user_id:session.user.id});
 
   if(r.error)message(r.error.message,true);
-  else loadPosts();
+  else await loadPosts();
 }
 
 $("postForm").addEventListener("submit",async e=>{
@@ -262,7 +293,8 @@ $("postForm").addEventListener("submit",async e=>{
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
   const path=session.user.id+"/"+crypto.randomUUID()+"."+ext;
 
-  let up=await db.storage.from("vasco-posts").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
+  const up=await db.storage.from("vasco-posts")
+    .upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
 
   if(up.error){
     message(up.error.message,true);
@@ -272,6 +304,7 @@ $("postForm").addEventListener("submit",async e=>{
   }
 
   const pub=db.storage.from("vasco-posts").getPublicUrl(path).data.publicUrl;
+
   const ins=await db.from("posts").insert({
     author_id:session.user.id,
     image_url:pub,
@@ -279,8 +312,9 @@ $("postForm").addEventListener("submit",async e=>{
     status:"published"
   });
 
-  if(ins.error)message(ins.error.message,true);
-  else{
+  if(ins.error){
+    message(ins.error.message,true);
+  }else{
     message("Foto publicada!");
     $("postForm").reset();
     await loadPosts();
@@ -292,7 +326,10 @@ $("postForm").addEventListener("submit",async e=>{
 
 async function loadPending(){
   const box=$("pendingUsers");
-  const r=await db.from("profiles").select("id,username,display_name,created_at").eq("approval_status","pending").order("created_at");
+  const r=await db.from("profiles")
+    .select("id,username,display_name,created_at")
+    .eq("approval_status","pending")
+    .order("created_at");
 
   if(r.error){
     box.textContent=r.error.message;
@@ -305,6 +342,7 @@ async function loadPending(){
   }
 
   box.innerHTML="";
+
   r.data.forEach(u=>{
     const d=document.createElement("div");
     d.style.margin="12px 0";
@@ -315,7 +353,10 @@ async function loadPending(){
     const b=document.createElement("button");
     b.textContent="Aprovar";
     b.onclick=async()=>{
-      const x=await db.from("profiles").update({approval_status:"approved"}).eq("id",u.id);
+      const x=await db.from("profiles")
+        .update({approval_status:"approved"})
+        .eq("id",u.id);
+
       if(x.error)message(x.error.message,true);
       else{
         message("Conta aprovada.");
@@ -332,7 +373,7 @@ if(db){
   db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
   refresh();
 }else{
-  $("posts").innerHTML='<div class="status bad">O visual do VASCO já está aqui. Falta inserir a URL e a chave pública do Supabase para ativar login, feed e publicações.</div>';
+  $("posts").innerHTML='<div class="status bad">Falta configurar a conexão com o Supabase.</div>';
 }
 </script>
 </body>
